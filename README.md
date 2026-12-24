@@ -1,8 +1,26 @@
 # lucasalici.it
 
-Sito personale di Luca Salici. HTML e CSS, nessun database, nessun JavaScript.
+### Un sito personale, in italiano e in inglese
 
-- `index.html` versione italiana
-- `en.html` English version
-- `CNAME` dominio personalizzato per GitHub Pages
-- `.nojekyll` dice a GitHub Pages di servire i file così come sono
+Un sito essenziale per raccogliere attività, esperienze e progetti. Due versioni linguistiche, una struttura diretta e una grafica costruita intorno a tipografia, colori e illustrazioni.
+
+**[Visita lucasalici.it](https://www.lucasalici.it/)**
+
+## Cosa contiene
+
+- La versione italiana in `index.html`.
+- La versione inglese in `en.html`.
+- Una presentazione dei percorsi professionali e dei progetti.
+- Un dominio personalizzato configurato per GitHub Pages.
+
+## Com'è fatto
+
+Il sito è realizzato con HTML e CSS, senza database e senza JavaScript. La pubblicazione avviene tramite GitHub Pages; il file `CNAME` configura il dominio personalizzato e `.nojekyll` indica a GitHub Pages di servire direttamente i file.
+
+## La filosofia
+
+Ogni progetto parte da idee mie. Poi le porto a più AI per lo sviluppo delle applicazioni, mettendo a confronto approcci e soluzioni differenti.
+
+Le scelte editoriali e la direzione artistica restano mie. E anche il gusto nel realizzare qualcosa che, da solo, non sarei riuscito a fare.
+
+Le AI mi servono per provare, discutere e costruire.
