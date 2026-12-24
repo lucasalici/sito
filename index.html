@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Luca Salici</title>
+<meta name="description" content="Luca Salici, Communications Director per GoFundMe in Europa e Messico. Giornalista, podcaster, sceneggiatore e autore tv. Videogiochi come cultura. Roma.">
+<meta property="og:title" content="Luca Salici">
+<meta property="og:description" content="Racconto storie. Formo chi le racconta. Communications Director, giornalista, podcaster, gamer. Roma.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.lucasalici.it/">
+<meta property="og:image" content="https://www.lucasalici.it/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo lucasalici: un vulcano con una virgoletta che esce dal cratere">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://www.lucasalici.it/">
+<link rel="alternate" hreflang="en" href="https://www.lucasalici.it/en.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ----------------------------------------------------------
+   lucasalici.it
+   Una pagina sola. HTML e CSS. Nessun database, nessun JavaScript.
+   Palette presa dalle illustrazioni: pervinca, blu notte, arancio, salvia.
+   ---------------------------------------------------------- */
+:root{
+  --paper:#E9EBF4;   /* pervinca chiaro, dalla scena */
+  --panel:#FBFBFE;
+  --ink:#000000;     /* nero, dal logo */
+  --accent:#E27B45;  /* arancio */
+  --sage:#CDD3EC;    /* pervinca, dal ritratto e dalla scena */
+  --blue:#3D4799;    /* link */
+  --muted:#555555;
+  --bw:3px;              /* spessore del bordo dei pannelli */
+  --gap:14px;            /* "gutter" tra i pannelli */
+  --display:"Bricolage Grotesque", "Arial Narrow", Impact, system-ui, sans-serif;
+  --text:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:1.0625rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+::selection{background:var(--accent);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);font-stretch:90%}
+h2::after{content:"";display:block;width:56px;height:6px;background:var(--accent);margin-top:.7rem}
+h3{font-size:1.35rem;font-stretch:95%}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.section{padding:4.5rem 0}
+.section + .section{padding-top:0}
+.deck{font-size:1.2rem;color:var(--muted);max-width:60ch;margin:.8rem 0 2.2rem}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:2.2rem}
+.sec-head .deck{margin-bottom:0}
+.spot{width:210px;height:168px;color:var(--ink);flex:none}
+.panel{background:var(--panel);border:var(--bw) solid var(--ink);padding:1.4rem 1.5rem}
+.panel.raised{box-shadow:6px 6px 0 var(--ink)}
+.small{font-size:.92rem;color:var(--muted)}
+.note{font-family:var(--display);font-weight:600;font-size:.9rem;font-stretch:95%;color:var(--muted);margin:0 0 .35rem}
+.btn{
+  display:inline-block;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%;
+  background:var(--ink);color:var(--paper);text-decoration:none;padding:.7rem 1.2rem;
+  border:var(--bw) solid var(--ink);box-shadow:5px 5px 0 var(--accent);
+}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn:hover{color:var(--paper);transform:translate(-1px,-1px)}
+.btn:hover{box-shadow:7px 7px 0 var(--accent)}
+.btn.ghost:hover{color:var(--ink)}
+.ico{width:48px;height:48px;color:var(--ink)}
+.ico.sm{width:30px;height:30px}
+
+.logo{width:44px;height:45px;color:#000;flex:none}
+.word{width:118px;height:22px;flex:none}
+
+/* --- Nav --- */
+.nav{
+  position:sticky;top:0;z-index:10;background:var(--paper);
+  border-bottom:var(--bw) solid var(--ink);
+}
+.nav .wrap{display:flex;align-items:baseline;gap:1.5rem;padding-top:8px;padding-bottom:10px}
+.brand{display:inline-flex;align-items:flex-end;gap:.55rem;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:baseline;gap:1.1rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;white-space:nowrap;padding:.4rem 0;border-bottom:2px solid transparent}
+.nav li a:hover{border-bottom-color:var(--accent)}
+.nav li a.lang{border:2px solid var(--ink);padding:.15rem .55rem;font-size:.85rem;margin-left:.4rem}
+.nav li a.lang:hover{background:var(--ink);color:var(--paper)}
+
+/* --- Hero: la "splash page" --- */
+.hero{padding:3rem 0 2.5rem;position:relative}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:var(--gap);align-items:stretch}
+.hero .lead{position:relative;overflow:hidden;padding:2.2rem 2rem 2rem}
+.hero .lead::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:radial-gradient(var(--ink) .9px,transparent 1.05px);background-size:7px 7px;
+}
+.hero .lead > *{position:relative}
+.hero .who{font-family:var(--display);font-weight:600;font-size:1rem;margin:0 0 1.2rem;color:var(--muted)}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);font-stretch:84%;font-weight:800;line-height:.98;letter-spacing:-.025em;max-width:11ch}
+.hero .sub{font-size:1.2rem;max-width:44ch;margin:1.4rem 0 1.8rem}
+.hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
+.art{padding:0;overflow:hidden;background:var(--sage);position:relative;min-height:320px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.art .cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--display);font-size:.85rem;font-weight:600;padding:.35rem .7rem;max-width:100%}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lead,.hero .art{animation:ink .6s ease-out both}
+  .hero .art{animation-delay:.12s}
+  @keyframes ink{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* --- Le quattro porte --- */
+.doors{padding:0 0 4.5rem}
+.doors .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.door{
+  display:flex;flex-direction:column;color:var(--ink);text-decoration:none;
+  background:var(--panel);border:var(--bw) solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+  padding:1.3rem 1.3rem 1.4rem;transition:transform .12s ease,box-shadow .12s ease;
+}
+.door:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--accent);color:var(--ink)}
+.door .ico{margin-bottom:1rem}
+.door h3{font-size:1.5rem;font-stretch:88%;margin-bottom:.4rem}
+.door p{font-size:.98rem;color:var(--muted);margin:0 0 .8rem}
+.door .go{font-family:var(--display);font-weight:700;font-size:.9rem;border-bottom:3px solid var(--accent);margin-top:auto;align-self:flex-start}
+
+/* --- Chi sono --- */
+.about .top{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--gap);margin-bottom:var(--gap)}
+.about .bottom{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:var(--gap)}
+.about .bottom .quote{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.about .bottom .quote p{font-size:1.75rem}
+.about .pic{min-height:0;aspect-ratio:1/1;background:var(--paper)}
+.about .scene{min-height:0;aspect-ratio:1/1;background:#A1ACD4}
+.about .bio{font-size:1.1rem}
+.about .bio p{max-width:62ch}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:.55rem 0;border-bottom:1.5px dashed var(--ink);display:flex;justify-content:space-between;gap:1rem;font-size:.98rem}
+.facts li:last-child{border-bottom:0}
+.facts b{font-family:var(--display);font-weight:600;font-stretch:95%;color:var(--muted)}
+.quote{margin:var(--gap) 0 0;padding:1.3rem 1.5rem;background:var(--ink);color:var(--paper);border:var(--bw) solid var(--ink);border-top:10px solid var(--accent)}
+.quote p{font-family:var(--display);font-weight:600;font-size:1.35rem;font-stretch:92%;line-height:1.25;margin:0 0 .6rem}
+.quote cite{font-style:normal;font-size:.88rem;color:#C9CCD3}
+.quote a{color:#C9CCD3}
+.inq{margin:.9rem 0;padding:.3rem 0 .3rem 1rem;border-left:var(--bw) solid var(--accent)}
+.inq p{font-family:var(--display);font-weight:600;font-size:1.15rem;font-stretch:92%;line-height:1.3;margin:0 0 .3rem}
+.inq cite{font-style:normal;font-size:.85rem;color:var(--muted)}
+
+/* --- Guidare --- */
+.lead-panel{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
+.stats{display:grid;grid-template-rows:repeat(3,1fr);gap:var(--gap)}
+.stat{padding:1rem 1.2rem;background:var(--accent)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:2rem;font-stretch:85%;line-height:1}
+.stat span{font-size:.92rem;color:var(--ink)}
+.schools{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.schools .panel h3{margin-bottom:.3rem}
+.schools .learned{margin-top:.9rem;padding-top:.8rem;border-top:1.5px dashed var(--ink);font-style:italic}
+
+/* --- Raccontare --- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+.card{display:flex;flex-direction:column}
+.card h3{margin:.1rem 0 .5rem}
+.card p{font-size:1rem}
+.card .role{margin-top:auto;padding-top:.9rem;font-size:.92rem}
+.card .role b{font-family:var(--display);font-weight:600;font-stretch:95%}
+.card.wide{grid-column:1/-1}
+.card.wide p{max-width:72ch}
+.collage{margin:.2rem 0 1.2rem;border:var(--bw) solid var(--ink);background:var(--sage)}
+.collage img{width:100%;height:auto}
+.card.cover{display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:start}
+.card.cover .cov{margin:0;border:var(--bw) solid var(--ink);box-shadow:5px 5px 0 var(--accent)}
+.card.cover .cov img{width:100%;height:auto}
+.card.cover .body{display:flex;flex-direction:column;min-height:100%}
+.card.cover .body .role{margin-top:auto}
+@media (max-width:600px){.card.cover{grid-template-columns:1fr}.card.cover .cov{max-width:200px}}
+.collage figcaption{font-size:.88rem;color:var(--muted);padding:.5rem .8rem;border-top:var(--bw) solid var(--ink);background:var(--panel);line-height:1.45}
+
+/* --- Linguaggi --- */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.langs .panel{display:flex;flex-direction:column;gap:.6rem}
+.langs h3{display:flex;align-items:center;gap:.6rem}
+.langs p{font-size:.98rem}
+.langs .span2{grid-column:span 2}
+.langs .span3{grid-column:1/-1}
+.vids{list-style:none;margin:.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.3rem 1.5rem;font-size:.98rem}
+.vids li{padding:.35rem 0;border-top:1.5px dashed var(--ink)}
+.vids li:nth-child(-n+2){border-top:0}
+.vids span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 0}
+.chip{
+  font-family:var(--display);font-weight:600;font-size:.86rem;font-stretch:95%;
+  border:2px solid var(--ink);padding:.2rem .6rem;color:var(--ink);text-decoration:none;background:var(--paper)
+}
+a.chip:hover{background:var(--accent);color:var(--ink)}
+.links{list-style:none;margin:.2rem 0 0;padding:0;font-size:.98rem}
+.links li{padding:.3rem 0;border-top:1.5px dashed var(--ink)}
+.links li:first-child{border-top:0}
+
+/* --- Giocare --- */
+.play .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--gap);align-items:stretch}
+.play .side{display:grid;gap:20px}
+.play .pieces{list-style:none;margin:0;padding:0}
+.play .pieces li{padding:.5rem 0;border-top:1.5px dashed var(--ink);font-size:.98rem}
+.play .pieces li:first-child{border-top:0}
+.play .pieces span{color:var(--muted);font-size:.9rem}
+
+/* --- Percorso --- */
+.timeline{list-style:none;margin:0;padding:0;border-left:var(--bw) solid var(--ink)}
+.timeline li{position:relative;padding:0 0 1.5rem 1.6rem}
+.timeline li::before{content:"";position:absolute;left:-9px;top:.45rem;width:12px;height:12px;background:var(--accent);border:3px solid var(--ink)}
+.timeline .year{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:1rem;display:block;margin-bottom:.15rem}
+.timeline p{font-size:1rem;max-width:62ch}
+
+/* --- Contatti --- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.contact .panel{display:flex;flex-direction:column;gap:.5rem}
+.contact .ways{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.6rem}
+.contact .ways a{display:flex;align-items:center;gap:.7rem;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;padding:.55rem .8rem;border:2px solid var(--ink);background:var(--paper)}
+.contact .ways a:hover{background:var(--accent);color:var(--ink)}
+
+footer .wrap.foot-logo{display:flex;justify-content:center;padding:0 20px 1.8rem}
+.foot-logo img{width:150px;height:auto}
+footer{border-top:var(--bw) solid var(--ink);padding:2.4rem 0 3rem;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* --- Foto --- */
+.photo{margin:0;border:var(--bw) solid var(--ink);background:var(--sage);display:flex;flex-direction:column}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.photo figcaption{font-family:var(--display);font-weight:600;font-stretch:95%;font-size:.85rem;padding:.4rem .7rem;background:var(--ink);color:var(--paper);line-height:1.3}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:var(--gap)}
+.photos .photo img{aspect-ratio:4/3;object-position:50% 22%}
+.card>.photo{margin:0 0 1.1rem}
+.card>.photo img{aspect-ratio:16/9;object-position:50% 38%}
+.schools .photo{margin:-1.4rem -1.5rem 1.1rem;border-width:0 0 var(--bw)}
+.duo{display:grid;grid-template-columns:1fr 240px;gap:var(--gap);align-items:start}
+.duo.rev{grid-template-columns:260px 1fr;align-items:start}
+.duo.rev .photo{order:-1}
+
+/* --- Responsive --- */
+@media (max-width:1000px){
+  .schools .photo{margin:0 0 1rem;border-width:var(--bw);max-width:300px}
+  .doors .grid{grid-template-columns:repeat(2,1fr)}
+  .langs{grid-template-columns:repeat(2,1fr)}
+  .langs .span2{grid-column:span 2}
+  .schools{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero .grid,.about .top,.about .bottom,.lead-panel,.play .grid,.two,.cards{grid-template-columns:1fr}
+  .stats{grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
+  .hero .art{min-height:0;aspect-ratio:1/1;width:100%;max-width:460px}
+  .about .pic{max-width:460px}
+  .hero h1{max-width:none}
+  .sec-head{grid-template-columns:1fr;gap:1rem;align-items:start}
+  .spot{width:150px;height:120px}
+  .duo,.duo.rev{grid-template-columns:minmax(0,1fr)}
+  .duo .photo{max-width:320px}
+}
+@media (max-width:600px){
+  .section{padding:3.2rem 0}
+  .doors .grid,.langs{grid-template-columns:minmax(0,1fr)}
+  .langs>*{min-width:0}
+  .langs .span2{grid-column:auto}
+  .vids{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .panel{padding:1.2rem 1.15rem}
+  .hero .lead{padding:1.6rem 1.3rem}
+  .nav .wrap{gap:1rem}
+  .photos{grid-template-columns:1fr}
+  .photos .photo{max-width:460px}
+}
+</style>
+</head>
+<body>
+
+<!-- Icone e illustrazioni (monolinea, inline, riusate con <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".45"/></pattern>
+
+    <symbol id="logo-mark" viewBox="10 14.62 180 171.38"><path d="M10 180A3 3 0 0 1 11.26 177.56Q55.54 146.07 74.71 97.89A3 3 0 0 1 78.27 96.1Q100 101.9 121.73 96.1A3 3 0 0 1 125.29 97.89Q144.46 146.07 188.74 177.56A3 3 0 0 1 190 180V183A3 3 0 0 1 187 186H13A3 3 0 0 1 10 183Z" fill="currentColor"/><path d="M139.38 37.12Q140.5 72 100 87.75Q122.5 73.12 116.88 59.62A22.5 22.5 0 1 1 139.38 37.12Z" fill="#E27B45"/></symbol>
+    <symbol id="logo-word" viewBox="0 0 485.87 91.77"><path d="M0 90V0H20.2V90ZM50.82 91.77Q39.36 91.77 33.68 83.93Q27.99 76.08 27.99 59.96V23.2H48.49V58.27Q48.49 66.83 50.97 70.72Q53.46 74.6 58.39 74.6Q61.54 74.6 63.95 73Q66.36 71.4 68.1 68.36Q69.83 65.31 70.71 60.99Q71.58 56.67 71.58 51.18V23.2H92.01V61.7V90H75.27L75.05 67.12H73.23Q71.82 75.78 69.05 81.23Q66.29 86.67 61.83 89.22Q57.36 91.77 50.82 91.77ZM132.29 91.77Q123.52 91.77 117 89.23Q110.48 86.69 106.17 82.07Q101.87 77.44 99.72 71.17Q97.57 64.9 97.57 57.43Q97.57 49.77 99.72 43.27Q101.87 36.78 106.15 31.83Q110.42 26.89 116.85 24.16Q123.27 21.43 131.82 21.43Q141.14 21.43 147.41 24.66Q153.67 27.89 156.99 33.31Q160.3 38.73 160.68 45.49L142.32 49.77Q142.21 45.43 140.72 42.64Q139.23 39.85 136.72 38.54Q134.2 37.23 131.01 37.23Q127.9 37.23 125.52 38.44Q123.14 39.65 121.53 42.1Q119.91 44.55 119.05 48.13Q118.19 51.7 118.19 56.49Q118.19 63.04 119.79 67.55Q121.39 72.07 124.58 74.4Q127.77 76.73 132.54 76.73Q137.37 76.73 139.99 74.6Q142.61 72.47 143.66 69.28Q144.7 66.09 144.63 62.96L162.83 65.66Q162.87 70.72 161.17 75.42Q159.47 80.13 155.76 83.84Q152.04 87.54 146.25 89.66Q140.46 91.77 132.29 91.77ZM183.42 91.77Q178.07 91.77 173.66 89.75Q169.25 87.72 166.63 83.59Q164.01 79.46 164.01 73.12Q164.01 67.21 166.3 63.42Q168.6 59.64 172.75 57.37Q176.91 55.1 182.4 53.76Q187.9 52.41 194.24 51.38Q199.16 50.48 201.98 49.83Q204.8 49.17 206.03 48.02Q207.27 46.86 207.27 44.73Q207.27 41.35 204.8 39.23Q202.34 37.12 197.55 37.12Q194.33 37.12 191.48 38.28Q188.62 39.43 186.7 41.92Q184.79 44.4 184.27 48.42L166.19 44.77Q167.1 38.31 169.93 33.86Q172.77 29.4 177.14 26.65Q181.5 23.89 186.89 22.66Q192.29 21.43 198.16 21.43Q208.23 21.43 214.64 24.88Q221.06 28.32 224.16 35.2Q227.26 42.07 227.26 52.43V63.38Q227.26 67.77 227.37 72.23Q227.48 76.68 227.66 81.11Q227.84 85.54 228.13 90H210.27Q209.98 86.39 209.69 82.07Q209.4 77.75 209.26 73.07H207.49Q206.26 78.25 202.96 82.53Q199.66 86.8 194.7 89.29Q189.74 91.77 183.42 91.77ZM192.33 77.13Q194.55 77.13 196.94 76.31Q199.34 75.49 201.52 73.84Q203.69 72.2 205.3 69.57Q206.91 66.94 207.49 63.38L207.34 56.3L210.33 56.49Q208.52 58.07 205.85 59.01Q203.19 59.95 200.24 60.48Q197.3 61.01 194.39 61.58Q191.49 62.15 189.14 63.06Q186.8 63.98 185.39 65.52Q183.99 67.07 183.99 69.78Q183.99 73.21 186.37 75.17Q188.75 77.13 192.33 77.13ZM261.8 91.64Q255.22 91.64 249.94 90.24Q244.66 88.84 240.97 86.05Q237.29 83.26 235.38 79.06Q233.46 74.87 233.61 69.38L243.69 67.42Q243.43 72.46 245.66 75.77Q247.9 79.08 252.19 80.69Q256.48 82.3 262.33 82.3Q269.84 82.3 273.95 79.79Q278.06 77.28 278.06 72.83Q278.06 69.31 275.8 67.35Q273.54 65.39 269.52 64.23Q265.5 63.06 260.22 62.02Q255.4 60.99 250.82 59.73Q246.24 58.48 242.54 56.42Q238.84 54.36 236.65 51Q234.46 47.64 234.46 42.5Q234.46 36.52 237.61 32.17Q240.76 27.81 246.57 25.38Q252.39 22.95 260.34 22.95Q268.05 22.95 273.91 25.38Q279.77 27.81 283.14 32.56Q286.52 37.31 286.59 44.25L276.43 46.34Q276.52 41.61 274.42 38.51Q272.32 35.42 268.57 33.88Q264.81 32.33 259.83 32.33Q253.23 32.33 249.37 34.89Q245.51 37.45 245.51 41.85Q245.51 45.39 247.85 47.41Q250.19 49.43 254.22 50.52Q258.25 51.61 263.31 52.66Q268.11 53.58 272.69 54.78Q277.26 55.99 280.95 58.03Q284.64 60.08 286.86 63.51Q289.07 66.95 289.07 72.33Q289.07 78.53 285.72 82.85Q282.37 87.17 276.26 89.4Q270.15 91.64 261.8 91.64ZM313.86 91.64Q308.57 91.64 304.25 89.67Q299.93 87.71 297.39 83.65Q294.84 79.58 294.84 73.33Q294.84 68.21 296.72 64.61Q298.59 61.01 302.3 58.59Q306 56.17 311.42 54.65Q316.84 53.12 323.92 52.14Q329.67 51.27 332.83 50.59Q335.98 49.91 337.24 48.6Q338.49 47.3 338.49 44.68Q338.49 39.35 334.88 36.02Q331.26 32.69 324.59 32.69Q320.88 32.69 317.16 34.02Q313.43 35.36 310.75 38.45Q308.07 41.55 307.43 46.87L296.81 44.17Q297.61 38.77 300.03 34.8Q302.45 30.84 306.2 28.18Q309.94 25.53 314.7 24.24Q319.45 22.95 324.82 22.95Q332.79 22.95 338.37 25.73Q343.95 28.51 346.92 34.25Q349.89 39.99 349.89 48.92V62.55Q349.93 66.86 350.05 71.56Q350.18 76.27 350.4 80.97Q350.63 85.67 350.87 90H340.17Q340.11 85.25 340.08 80.61Q340.06 75.98 340.11 71.08H338.71Q337.25 76.67 333.96 81.36Q330.67 86.05 325.64 88.85Q320.61 91.64 313.86 91.64ZM317.16 82.25Q320.39 82.25 323.63 81.04Q326.87 79.83 329.82 77.35Q332.77 74.87 335.05 71.15Q337.34 67.43 338.61 62.44L338.6 53.89L341.98 53.8Q340.19 55.8 336.91 56.86Q333.64 57.91 329.6 58.51Q325.57 59.11 321.48 59.83Q317.39 60.55 313.96 61.88Q310.52 63.22 308.44 65.63Q306.35 68.04 306.35 72.24Q306.35 77.01 309.27 79.63Q312.2 82.25 317.16 82.25ZM361.44 90V2.48H372.95V90ZM385.14 90V24.63H396.67V90ZM390.9 14.54Q387.03 14.54 385.07 12.91Q383.1 11.27 383.1 8.13Q383.1 5 385.1 3.38Q387.09 1.77 390.88 1.77Q394.76 1.77 396.73 3.39Q398.71 5.01 398.71 8.17Q398.71 11.27 396.72 12.91Q394.73 14.54 390.9 14.54ZM437.46 91.64Q429.28 91.64 423.36 89.02Q417.45 86.39 413.61 81.73Q409.78 77.07 407.93 70.95Q406.08 64.83 406.08 57.83Q406.08 50.51 408.03 44.19Q409.98 37.87 413.83 33.07Q417.69 28.27 423.44 25.61Q429.19 22.95 436.8 22.95Q444.91 22.95 450.68 25.91Q456.46 28.87 459.74 33.92Q463.02 38.97 463.52 45.42L452.71 47.78Q452.54 43.54 450.62 40.15Q448.69 36.76 445.18 34.79Q441.67 32.81 436.7 32.81Q432.45 32.81 428.99 34.42Q425.52 36.02 423.02 39.2Q420.51 42.37 419.14 46.93Q417.77 51.49 417.77 57.49Q417.77 65.41 420.12 70.9Q422.48 76.39 426.92 79.23Q431.37 82.07 437.66 82.07Q443.18 82.07 446.85 79.95Q450.52 77.82 452.47 74.17Q454.42 70.51 454.74 65.88L465.44 67.66Q464.98 73.26 462.87 77.71Q460.75 82.16 457.15 85.27Q453.55 88.39 448.61 90.01Q443.67 91.64 437.46 91.64ZM472.31 90V24.63H483.84V90ZM478.07 14.54Q474.19 14.54 472.23 12.91Q470.27 11.27 470.27 8.13Q470.27 5 472.26 3.38Q474.25 1.77 478.04 1.77Q481.92 1.77 483.9 3.39Q485.87 5.01 485.87 8.17Q485.87 11.27 483.88 12.91Q481.89 14.54 478.07 14.54Z" fill="currentColor"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 42V6"/><path d="M12 8c6-4 12 2 18-1s8-1 8-1v18s-3-2-8 1-12-3-18 1"/>
+    </symbol>
+    <symbol id="i-bubble" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M15 19h18M15 25h12"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="18" y="6" width="12" height="22" rx="6"/><path d="M11 22c0 8 6 12 13 12s13-4 13-12"/><path d="M24 34v8M17 42h14"/>
+    </symbol>
+    <symbol id="i-pad" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 14h20a10 10 0 0 1 10 10v2l-3 10a4 4 0 0 1-7 1l-3-5H17l-3 5a4 4 0 0 1-7-1L4 26v-2a10 10 0 0 1 10-10z"/><path d="M14 21v8M10 25h8"/><circle cx="33" cy="23" r="1.6" fill="currentColor"/><circle cx="38" cy="27" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 38l3-11L31 9l8 8-18 18-11 3z"/><path d="M27 13l8 8M13 27l8 8"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 12c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V9c-6-1-12 0-16 3z"/><path d="M24 12v27"/>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="18" width="34" height="22"/><path d="M7 18l4-9 30 5-3 4"/><path d="M15 9l-3 9M23 11l-3 9M31 12l-3 9"/>
+    </symbol>
+    <symbol id="i-tv" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="14" width="36" height="24" rx="2"/><path d="M16 6l8 8 8-8M18 42h12"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="7" width="34" height="34"/><path d="M7 19h34M22 19v22M7 30h15"/>
+    </symbol>
+    <symbol id="i-board" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="8" width="36" height="24"/><path d="M13 16h14M13 22h20M24 32v8M17 44l7-4 7 4"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="5"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="18"/><path d="M19 15l14 9-14 9z"/>
+    </symbol>
+    <symbol id="i-fb" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="32" height="32" rx="8"/><path d="M27 40V26h5l1-5h-6v-3c0-2 1-3 3-3h3v-5h-4c-5 0-7 3-7 7v4h-4v5h4v14"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 28l8-8"/><path d="M26 14l4-4a7 7 0 0 1 10 10l-4 4"/><path d="M22 34l-4 4A7 7 0 0 1 8 28l4-4"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="32" height="32" rx="8"/><circle cx="24" cy="24" r="7"/><circle cx="33" cy="15" r="1.6" fill="currentColor"/>
+    </symbol>
+
+    <!-- Illustrazioni di sezione -->
+    <symbol id="s-etna" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(13 -8.45) scale(.92)" stroke-width="3.3">
+        <path d="M10 180A3 3 0 0 1 11.26 177.56Q55.54 146.07 74.71 97.89A3 3 0 0 1 78.27 96.1Q100 101.9 121.73 96.1A3 3 0 0 1 125.29 97.89Q144.46 146.07 188.74 177.56A3 3 0 0 1 190 180V183A3 3 0 0 1 187 186H13A3 3 0 0 1 10 183Z" fill="url(#dots)"/>
+        <path d="M139.38 37.12Q140.5 72 100 87.75Q122.5 73.12 116.88 59.62A22.5 22.5 0 1 1 139.38 37.12Z" stroke="#E27B45"/>
+      </g>
+    </symbol>
+    <symbol id="s-mega" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 66h30l70-36v92l-70-36H44z" fill="url(#dots)"/>
+      <rect x="24" y="66" width="20" height="20" rx="3"/>
+      <path d="M62 86l9 42h24l-7-42"/>
+      <path d="M160 58c10 6 10 28 0 34M172 44c18 14 18 48 0 62" stroke="#E27B45"/>
+    </symbol>
+    <symbol id="s-palm" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 150h194" stroke-dasharray="10 8"/>
+      <path d="M104 150c4-34 6-66 12-98" stroke-width="4"/>
+      <path d="M110 118h8M108 100h8M110 82h8" stroke-width="2"/>
+      <path d="M116 52C88 30 60 34 42 52c22-6 50-6 74 0z" fill="url(#dots)"/>
+      <path d="M116 52C90 52 66 66 56 92c14-22 38-32 60-40z" fill="url(#dots)"/>
+      <path d="M116 52c28-22 56-18 74 0-22-6-50-6-74 0z" fill="url(#dots)"/>
+      <path d="M116 52c26 0 50 14 60 40-14-22-38-32-60-40z" fill="url(#dots)"/>
+      <path d="M116 52c-8-22 0-40 16-46-8 14-12 30-16 46z" fill="url(#dots)"/>
+      <circle cx="109" cy="60" r="5" fill="#E27B45" stroke="#E27B45"/><circle cx="122" cy="62" r="5" fill="#E27B45" stroke="#E27B45"/>
+    </symbol>
+    <symbol id="s-type" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 16h64v44H72z"/>
+      <path d="M84 30h40M84 42h28" stroke="#E27B45"/>
+      <path d="M30 60h150l16 42H14z" fill="url(#dots)"/>
+      <rect x="14" y="102" width="182" height="34" rx="5"/>
+      <rect x="72" y="114" width="66" height="10" rx="5"/>
+      <circle cx="54" cy="80" r="4"/><circle cx="70" cy="80" r="4"/><circle cx="86" cy="80" r="4"/><circle cx="102" cy="80" r="4"/><circle cx="118" cy="80" r="4"/><circle cx="134" cy="80" r="4"/><circle cx="150" cy="80" r="4"/>
+      <circle cx="62" cy="93" r="4"/><circle cx="78" cy="93" r="4"/><circle cx="94" cy="93" r="4"/><circle cx="110" cy="93" r="4"/><circle cx="126" cy="93" r="4"/><circle cx="142" cy="93" r="4"/>
+      <path d="M34 136v10M176 136v10"/>
+    </symbol>
+    <symbol id="s-crt" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M86 22l16 26 16-26"/>
+      <rect x="28" y="48" width="154" height="96" rx="10" fill="url(#dots)"/>
+      <rect x="40" y="60" width="100" height="72" rx="6" fill="#FBFAF6"/>
+      <circle cx="162" cy="78" r="7"/><circle cx="162" cy="100" r="7"/>
+      <path d="M154 118h16M154 125h16"/>
+      <path d="M62 144v10M148 144v10"/>
+      <g fill="#E27B45" stroke="none">
+        <rect x="66" y="74" width="8" height="8"/><rect x="74" y="74" width="8" height="8"/><rect x="90" y="74" width="8" height="8"/><rect x="98" y="74" width="8" height="8"/>
+        <rect x="58" y="82" width="8" height="8"/><rect x="66" y="82" width="8" height="8"/><rect x="74" y="82" width="8" height="8"/><rect x="82" y="82" width="8" height="8"/><rect x="90" y="82" width="8" height="8"/><rect x="98" y="82" width="8" height="8"/><rect x="106" y="82" width="8" height="8"/>
+        <rect x="58" y="90" width="8" height="8"/><rect x="66" y="90" width="8" height="8"/><rect x="74" y="90" width="8" height="8"/><rect x="82" y="90" width="8" height="8"/><rect x="90" y="90" width="8" height="8"/><rect x="98" y="90" width="8" height="8"/><rect x="106" y="90" width="8" height="8"/>
+        <rect x="66" y="98" width="8" height="8"/><rect x="74" y="98" width="8" height="8"/><rect x="82" y="98" width="8" height="8"/><rect x="90" y="98" width="8" height="8"/><rect x="98" y="98" width="8" height="8"/>
+        <rect x="74" y="106" width="8" height="8"/><rect x="82" y="106" width="8" height="8"/><rect x="90" y="106" width="8" height="8"/>
+        <rect x="82" y="114" width="8" height="8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Luca Salici"><svg class="logo" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="word" aria-hidden="true"><use href="#logo-word"/></svg></a>
+    <ul>
+      <li><a href="#chi-sono">Chi sono</a></li>
+      <li><a href="#guidare">Guidare</a></li>
+      <li><a href="#raccontare">Raccontare</a></li>
+      <li><a href="#linguaggi">Linguaggi</a></li>
+      <li><a href="#seconda-visione">Podcast</a></li>
+      <li><a href="#giocare">Giocare</a></li>
+      <li><a href="#percorso">Percorso</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+      <li><a class="lang" href="en.html" hreflang="en" lang="en">English</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Splash -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="panel lead">
+        <p class="who">Luca Salici, Roma</p>
+        <h1>Racconto storie. Formo chi le racconta.</h1>
+        <p class="sub">Communications Director per GoFundMe in Europa e Messico. Giornalista da vent'anni, podcaster, sceneggiatore e autore tv. Una grande passione per i videogiochi come cultura.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.linkedin.com/in/lucasalici/">Scrivimi su LinkedIn</a>
+          <a class="btn ghost" href="#percorso">Il percorso</a>
+        </div>
+      </div>
+      <figure class="panel art" style="margin:0">
+        <img src="luca.jpg" alt="Luca Salici, occhiali tondi e maglia bordeaux, in un cortile a Roma" width="800" height="800">
+        <figcaption class="cap">Roma, 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Le quattro porte -->
+  <section class="doors" aria-label="Le quattro sezioni del sito">
+    <div class="wrap grid">
+      <a class="door" href="#guidare">
+        <svg class="ico"><use href="#i-flag"/></svg>
+        <h3>Guidare</h3>
+        <p>Team internazionali, agenzie, mentoring. Per GoFundMe seguo un team di non-English speaking countries: dieci paesi europei e il Messico, ogni giorno.</p>
+        <span class="go">Apri</span>
+      </a>
+      <a class="door" href="#raccontare">
+        <svg class="ico"><use href="#i-bubble"/></svg>
+        <h3>Raccontare</h3>
+        <p>Campagne e storie dal 2002: una pensione per Orioles, l'educazione sentimentale a scuola, le parole delle migrazioni, i campi del caporalato.</p>
+        <span class="go">Apri</span>
+      </a>
+      <a class="door" href="#linguaggi">
+        <svg class="ico"><use href="#i-mic"/></svg>
+        <h3>Linguaggi</h3>
+        <p>Articoli, podcast, fumetto, documentario, TV, grafica editoriale. Stesso racconto, formato diverso.</p>
+        <span class="go">Apri</span>
+      </a>
+      <a class="door" href="#giocare">
+        <svg class="ico"><use href="#i-pad"/></svg>
+        <h3>Giocare e sperimentare</h3>
+        <p>Videogiochi come cultura, su @frigogames. E l'AI nel lavoro di tutti i giorni.</p>
+        <span class="go">Apri</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Chi sono -->
+  <section class="section about" id="chi-sono">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Chi sono</h2>
+          <p class="deck">Il filo che lega tutto è il racconto: capire una storia, scegliere il linguaggio giusto, farla arrivare. E formare chi vuole farlo.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-etna"/></svg>
+      </div>
+      <div class="top">
+        <figure class="panel art scene" style="margin:0">
+          <img src="scena.jpg" alt="Illustrazione: Luca seduto su una nuvola con laptop e microfono, intorno una pagina di giornale, l'Etna da una finestra, un video, una telecamera e un gruppo di persone con una lampadina" width="1200" height="1200" loading="lazy">
+          <figcaption class="cap">Tutti i miei interessi in un disegno. Illustrazione di Jecolart</figcaption>
+        </figure>
+        <div class="panel bio">
+          <p>Sono nato a Catania nel 1982 e ho cominciato a raccontare storie con una tesi su <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a>, il giornale di Giuseppe Fava, ucciso dalla mafia nel 1984. Da lì: antimafia sociale a Catania e con <a href="http://www.dasud.it/">daSud</a> a Roma, giornali di carta e online, <a href="http://www.nonefinitotutto.it/">un fumetto su Antonino Caponnetto</a>, <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">un documentario sulle elezioni siciliane</a>, la comunicazione politica alla Camera dei Deputati, la televisione, la <a href="https://www.cri.it/">Croce Rossa</a> e altre nonprofit. E una petizione che nel 2017 ha ottenuto una pensione per Riccardo Orioles, l'uomo che quel giornale lo aveva fondato con Fava.</p>
+          <p>Oggi sono Communications Director per <a href="https://www.gofundme.com/">GoFundMe</a>, la più grande piattaforma di raccolta fondi nel mondo, e coordino la comunicazione della piattaforma in dieci paesi europei e in Messico, con un team di agenzie e professionisti freelance.</p>
+          <p>Ho sempre voluto provare cose nuove: capire come funzionano, portarle a un livello diverso. Mi piace lavorare con persone curiose e, quando posso, renderle più curiose di prima. Fuori dal lavoro gioco, da genitore gamer, e lo racconto su <a href="https://www.instagram.com/frigogames">@frigogames</a>.</p>
+        </div>
+      </div>
+      <div class="bottom">
+        <figure class="panel art pic" style="margin:0">
+          <img src="foto-caffe.jpg" alt="Luca in cucina, maglietta nera, una tazza di caffè verde in mano" width="407" height="407" loading="lazy">
+          <figcaption class="cap">Prima il caffè</figcaption>
+        </figure>
+          <div class="panel">
+            <ul class="facts">
+              <li><b>Nato a</b><span>Catania, 1982</span></li>
+              <li><b>Vivo a</b><span>Roma</span></li>
+              <li><b>Lingue</b><span>Italiano, inglese, spagnolo</span></li>
+              <li><b>Studi</b><span>Teoria della comunicazione, <a href="https://www.unisi.it/">Siena</a></span></li>
+              <li><b>Formazione</b><span><a href="https://www.gsb.stanford.edu/">Stanford GSB</a>, Master Digital Marketing</span></li>
+              <li><b>Dal 2002</b><span>Giornalista pubblicista</span></li>
+            </ul>
+          </div>
+          <blockquote class="quote">
+            <p>«C'è bisogno di agitare culturalmente questo Paese.»</p>
+            <cite>Intervista a <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">La Voce di New York</a>, 2015</cite>
+          </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guidare -->
+  <section class="section" id="guidare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Guidare</h2>
+          <p class="deck">Dal 2018 in GoFundMe. Prima, tre scuole molto diverse: la politica, il terzo settore, la televisione.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-mega"/></svg>
+      </div>
+
+      <div class="lead-panel">
+        <div class="panel">
+          <p class="note">GoFundMe, dal 2018</p>
+          <h3>Communications Director</h3>
+          <p>Coordino la comunicazione della piattaforma in dieci paesi europei e in Messico: ufficio stampa, agenzie e professionisti freelance, creator e ambassador, comunicazione di crisi, monitoraggio dei media, contenuti e SEO, campagne. In prima persona seguo Italia, Spagna, Portogallo e Messico.</p>
+          <p>Sono il direttore con più esperienza e seniority del team, e la parte del mestiere che mi interessa di più è far crescere chi racconta.</p>
+        </div>
+        <div class="stats">
+          <div class="panel stat"><b>10 + 1</b><span>paesi europei, più il Messico</span></div>
+          <div class="panel stat"><b>4</b><span>mercati seguiti in prima persona</span></div>
+          <div class="panel stat"><b>2018</b><span>l'anno in cui ho iniziato a lavorare in GoFundMe</span></div>
+        </div>
+      </div>
+
+      <div class="schools">
+        <div class="panel">
+          <figure class="photo"><img src="foto-rainews.jpg" alt="Luca intervistato per strada a Roma, con il microfono di Rai News 24" width="462" height="462" loading="lazy"><figcaption>Intervistato da Rai News 24</figcaption></figure>
+          <p class="note">2013–2015</p>
+          <h3>Camera dei Deputati</h3>
+          <p>Portavoce e ufficio stampa dell'on. Celeste Costantino, assistente nelle commissioni Cultura e Affari costituzionali. Da lì è partita <a href="#raccontare">#1oradamore</a>.</p>
+          <p class="learned">Qui ho imparato la comunicazione sociale e politica, le relazioni pubbliche e il rapporto con chi vuole un cambiamento.</p>
+        </div>
+        <div class="panel">
+          <figure class="photo"><img src="foto-cri.jpg" alt="Luca di profilo davanti all'emblema della Croce Rossa Italiana" width="640" height="636" loading="lazy"><figcaption>Croce Rossa Italiana</figcaption></figure>
+          <p class="note">2016–2017</p>
+          <h3>Croce Rossa Italiana</h3>
+          <p>Giornalista e content strategist per la <a href="https://www.cri.it/">CRI</a>: il racconto dell'assistenza dopo il terremoto del Centro Italia e del lavoro dei comitati in tutta Italia.</p>
+          <p class="learned">Qui ho imparato come si lavora dentro una grande organizzazione del terzo settore.</p>
+        </div>
+        <div class="panel">
+          <figure class="photo"><img src="foto-set.jpg" alt="Luca sul set di Beati voi, pensieroso, tra una telecamera e un muro di mattoni" width="571" height="571" loading="lazy"><figcaption>Sul set di <em>Beati voi</em></figcaption></figure>
+          <p class="note">2015–2017</p>
+          <h3>TV2000, <em>Beati voi</em></h3>
+          <p>Redattore del <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830">programma di Alessandro Sortino</a> (Fremantle): servizi come <a href="https://www.youtube.com/watch?v=7ITRk3UYHFw"><em>Sicilia tropicale</em></a> e <a href="https://www.youtube.com/watch?v=2r0k7rrwvJ4"><em>Homo georgicus</em></a>. Poi <em>Il Programma del Secolo</em> con Michele La Ginestra.</p>
+          <p class="learned">Qui ho imparato a costruire contenuti video. I reel e i podcast di oggi vengono da lì.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Raccontare -->
+  <section class="section" id="raccontare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Raccontare</h2>
+          <p class="deck">Le campagne e le storie che ho costruito, con il mio ruolo in ciascuna. Quando una cosa è andata bene lo dicono i fatti, non io.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-palm"/></svg>
+      </div>
+      <div class="cards">
+        <article class="panel card wide raised">
+          <p class="note">2016–2017, petizione su Change.org</p>
+          <h3>Mandiamo in Pensione Orioles</h3>
+          <figure class="collage">
+            <img src="collage-orioles.jpg" alt="Collage della campagna: la foto di gruppo a Montecitorio con Riccardo Orioles e Laura Boldrini, il ritratto di Orioles con cappello e pipa su fondo giallo, la figurina da calciatore con la maglia de I Siciliani, Orioles che tiene il manifesto change.org/orioles alla Camera, Orioles battitore di baseball con la maglia Orioles su fondo arancione" width="1200" height="824" loading="lazy">
+            <figcaption>Montecitorio, 2017: Riccardo Orioles, la presidente della Camera Laura Boldrini e io con una copia de <em>I Siciliani</em>. Intorno, le tavole che gli artisti hanno regalato alla campagna: Manlio Truscia, Marco Pinna, Mauro Biani.</figcaption>
+          </figure>
+          <div class="duo"><div>
+          <p>Riccardo Orioles ha fondato <em>I Siciliani</em> con Giuseppe Fava e ha passato la vita a scrivere di mafie. A 67 anni non aveva una pensione. Il 26 dicembre 2016 ho lanciato una petizione per chiedere a Mattarella, Gentiloni, Boldrini, Grasso, Ordine dei giornalisti e FNSI di riconoscergli la Legge Bacchelli, il fondo per i cittadini illustri in difficoltà. In poche settimane oltre 31.000 firme, l'hashtag #MandiamoInPensioneOrioles, le adesioni di giornali, vignettisti, cantine e associazioni, due pagine su <em>il manifesto</em>. Il 21 marzo 2017, giornata della memoria delle vittime di mafia, è arrivato il sì. La mia tesi di laurea era sul suo giornale: è la cosa di cui vado più fiero.</p>
+          <p class="role"><b>Il mio ruolo:</b> ideazione, petizione, campagna social e stampa. <a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Il video della campagna</a>, <a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">in tv con Orioles</a>, <a href="https://ilmanifesto.it/mandiamo-in-pensione-riccardo-orioles">il manifesto, dicembre 2016</a>, <a href="https://ilmanifesto.it/mandiamo-in-pensione-orioles-ma-il-governo-tace">febbraio 2017</a>, <a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">il mio appello su Gli Stati Generali</a>, <a href="https://www.premiorobertomorrione.it/news/pensione-giornalista-riccardo-orioles/">l'adesione del Premio Morrione</a>, <a href="https://natangelo.it/2017/01/09/mandiamo-in-pensione-orioles/">la tavola di Natangelo</a>, <a href="https://www.ansa.it/amp/english/news/general_news/2017/03/21/anti-mafia-journo-orioles-gets-bacchelli-2_9bc07560-6161-49b9-9dc6-7a9f5a23a0a6.html">ANSA, 21 marzo 2017</a></p>
+          </div>
+          <figure class="photo"><img src="foto-orioles.jpg" alt="Luca dorme sotto una bandiera arancione dei Baltimore Orioles" width="799" height="800" loading="lazy"><figcaption>Gli altri Orioles.</figcaption></figure>
+          </div>
+        </article>
+        <article class="panel card">
+          <p class="note">2014, con daSud e Change.org</p>
+          <h3>#1oradamore</h3>
+          <p>Una petizione per portare l'educazione sentimentale nelle scuole, a sostegno della proposta di legge depositata dall'on. Costantino nel 2013. <a href="https://www.studentville.it/1oradamore-leducazione-sentimentale-a-scuola/">Oltre 25.000 firme nei primi giorni</a>, e la proposta è poi <a href="https://www.fanpage.it/educazione-sentimentale-a-scuola-contro-violenza-di-genere-la-proposta-arriva-alla-camera/">arrivata in commissione Cultura</a>. Dieci anni dopo se ne discute ancora, e il problema è ancora lì.</p>
+          <p class="role"><b>Il mio ruolo:</b> campaigner. <a href="https://www.change.org/p/educazione-sentimentale-nelle-scuole-1oradamore">La petizione</a></p>
+        </article>
+        <article class="panel card">
+          <p class="note">2016, Croce Rossa Italiana e Treccani</p>
+          <h3>Le parole valgono</h3>
+          <p>Cinque parole legate alle migrazioni, usate ogni giorno e quasi mai capite: migrazione, asilo, accoglienza, umanità, dialogo. La campagna le ha restituite al loro significato, unendo <a href="https://www.treccani.it/leparolevalgono/">#leparolevalgono</a> di Treccani e #protecthumanity della Croce Rossa.</p>
+          <p class="role"><b>Il mio ruolo:</b> ideazione e art direction. <a href="https://www.liberties.eu/en/stories/five-words-solidarity-campaign-italy/8698">La campagna raccontata da Liberties</a></p>
+        </article>
+        <article class="panel card">
+          <p class="note">2015–2016, daSud, Terra! e terrelibere.org</p>
+          <h3>#FilieraSporca</h3>
+          <p>Il rapporto <a href="https://www.terrelibere.org/wp-content/uploads/2024/04/filierasporca_eng_01.pdf"><em>Gli invisibili dell'arancia</em></a> ha ricostruito la filiera degli agrumi di Sicilia e Calabria, dai campi agli scaffali, e ha chiesto conto alla grande distribuzione. Nel 2016 è arrivata <a href="https://www.greenme.it/ambiente/agricoltura/caporalato-responsabilita-aziende/">la legge sul caporalato</a>. Per Terra! ho lavorato anche a #ASTEnetevi, contro le aste a doppio ribasso.</p>
+          <p class="role"><b>Il mio ruolo:</b> ideazione e sviluppo della campagna. <a href="http://www.terraonlus.it/filiera-sporca/">#FilieraSporca su Terra!</a></p>
+        </article>
+        <article class="panel card">
+          <p class="note">2016–2018, da consulente</p>
+          <h3>Terra!, AIL, Latte Creative</h3>
+          <p>Per <a href="http://www.terraonlus.it/">Terra!</a> una nuova identità e il restyling del sito. Per <a href="https://www.ail.it/">AIL</a> i materiali e il claim della campagna del cinque per mille e il mailing ai donatori. Per Latte Creative la gestione della piattaforma <a href="https://worthwearing.org/">Worth Wearing</a>. Per <a href="http://www.dasud.it/">daSud</a>, negli anni, l'ufficio stampa, i social e le campagne di comunicazione sociale.</p>
+          <p class="role"><b>Il mio ruolo:</b> strategia, contenuti, grafica editoriale.</p>
+        </article>
+        <article class="panel card">
+          <figure class="photo"><img src="foto-battiato.jpg" alt="Franco Battiato seduto su un divano parla con altre due persone davanti a vetrate colorate, durante le riprese del documentario" width="612" height="612" loading="lazy"><figcaption>Durante le riprese, con Franco Battiato</figcaption></figure>
+          <p class="note">2012–2015, daSud e Club Silencio</p>
+          <h3>La linea della palma</h3>
+          <p>Un documentario girato subito dopo le regionali siciliane del 2012, da Palermo a Catania, tra chi aveva votato e chi no. È rimasto tre anni in un cassetto, poi è uscito con il titolo preso in prestito da Sciascia.</p>
+          <blockquote class="inq">
+            <p>«Te lo dico in siciliano: la gente era disfiziata.»</p>
+            <cite>Da <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">l'intervista a La Voce di New York</a>, 2015</cite>
+          </blockquote>
+          <p class="role"><b>Il mio ruolo:</b> autore, con i registi Corrado Fortuna e Gaspare Pellegrino. <a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">Il documentario integrale</a></p>
+        </article>
+        <article class="panel card cover">
+          <figure class="cov"><a href="https://www.amazon.it/dp/B00CYDVZF0"><img src="copertina-caponnetto.jpg" alt="Copertina di Antonino Caponnetto. Non è finito tutto: Caponnetto in giacca blu, dietro di lui una folla di persone ad acquerello" width="560" height="800" loading="lazy"></a></figure>
+          <div class="body">
+            <p class="note">daSud, Round Robin editrice</p>
+            <h3>Antonino Caponnetto. Non è finito tutto</h3>
+            <p>Il padre del pool antimafia raccontato a fumetti, con i disegni di Luca Ferrara e la prefazione di Andrea Camilleri. Una storia che chiedeva un linguaggio capace di arrivare anche a chi un saggio non lo aprirebbe mai.</p>
+            <p class="role"><b>Il mio ruolo:</b> sceneggiatura. <a href="https://www.amazon.it/dp/B00CYDVZF0">Il libro</a>, <a href="http://www.nonefinitotutto.it/">il progetto</a>, <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">il booktrailer</a>, <a href="https://www.youtube.com/watch?v=WJioSjvjIRw">la presentazione in diretta</a>, <a href="https://www.roundrobineditrice.it/luca-salici/">la scheda autore su Round Robin</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linguaggi -->
+  <section class="section" id="linguaggi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Linguaggi</h2>
+          <p class="deck">Ogni storia ha un formato giusto. Negli anni li ho provati quasi tutti.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-type"/></svg>
+      </div>
+      <div class="langs">
+        <div class="panel span2">
+          <h3><svg class="ico sm"><use href="#i-pen"/></svg>Scrittura</h3>
+          <p>Giornalista pubblicista dal 2002. Società, nuovi media, diritti, ambiente, cultura. Le testate su cui ho firmato:</p>
+          <div class="chips">
+            <a class="chip" href="https://www.huffingtonpost.it/autori/luca_salici/">HuffPost Italia</a>
+            <a class="chip" href="https://www.ilfattoquotidiano.it/autori/lsalici/">Il Fatto Quotidiano</a>
+            <span class="chip">L'Espresso</span>
+            <span class="chip">Repubblica XL</span>
+            <a class="chip" href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a>
+            <a class="chip" href="https://www.glistatigenerali.com/author/luca-salici/">Gli Stati Generali</a>
+            <a class="chip" href="https://www.articolo21.org/author/luca-salici/">Articolo21</a>
+            <a class="chip" href="https://ilmanifesto.it/mandiamo-in-pensione-orioles-ma-il-governo-tace">il manifesto</a>
+            <span class="chip">Nuovo Paese Sera</span>
+            <a class="chip" href="https://qds.it/">Il Quotidiano di Sicilia</a>
+            <span class="chip">I Siciliani giovani</span>
+            <span class="chip">Il Lavoro culturale</span>
+            <a class="chip" href="https://www.legambiente.it/">Rapporto Ecomafia, Legambiente</a>
+          </div>
+          <p style="margin-top:1rem">Qualche pezzo:</p>
+          <ul class="vids">
+            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">Una pensione da giornalista per Riccardo Orioles</a> <span>Gli Stati Generali, 2017</span></li>
+            <li><a href="https://www.glistatigenerali.com/esteri/geopolitica/liberate-gabriele-del-grande-serve-il-suo-sguardo-per-raccontare-il-sultanato-t/">Liberate Gabriele Del Grande</a> <span>Gli Stati Generali, 2017</span></li>
+            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/lavoro/tu-sei-giornalista-e-ti-tirano-le-pietre-da-fanpage-ai-cronisti-sotto-scorta/">Tu sei giornalista e ti tirano le pietre</a> <span>Gli Stati Generali, 2018</span></li>
+            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/agroalimentare/i-mercati-rionali-di-roma-rischiano-scomparire/">I mercati rionali di Roma rischiano di scomparire</a> <span>Gli Stati Generali, 2018</span></li>
+            <li><a href="https://www.ilfattoquotidiano.it/2018/12/07/femminicidio-cio-che-avviene-dopo-non-e-facile-da-gestire-soprattutto-per-le-vittime-collaterali/4814686/">Femminicidio, le vittime collaterali</a> <span>Il Fatto Quotidiano, 2018</span></li>
+            <li><a href="https://www.ilfattoquotidiano.it/2019/04/15/greta-thunberg-arriva-a-roma-e-per-lei-e-pronto-un-palco-alimentato-a-pedali/5109855/">Greta Thunberg a Roma, su un palco a pedali</a> <span>Il Fatto Quotidiano, 2019</span></li>
+          </ul>
+          <blockquote class="inq">
+            <p>«Ho lavorato come giornalista in televisione, testate online e quotidiani fatti di carta!»</p>
+            <cite>Dalla mia bio su <a href="https://www.ilfattoquotidiano.it/autori/lsalici/">Il Fatto Quotidiano</a></cite>
+          </blockquote>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-mic"/></svg>Podcast</h3>
+          <ul class="links">
+            <li><a href="https://open.spotify.com/show/0d5cqR3AgxupfrmF4GCjVX"><em>Seconda Visione</em></a>, videopodcast per <a href="http://www.dasud.it/">daSud Mediacivico</a>: mafie e antimafia raccontate attraverso serie tv, film, documentari, fotografie, musica, libri e videogiochi. Una scena a puntata, e come è entrata nell'immaginario. <a href="https://open.spotify.com/show/0d5cqR3AgxupfrmF4GCjVX">Su Spotify</a>, <a href="https://www.youtube.com/playlist?list=PLrhSYMpNl0w2W7Lztkt4-vruyoDrzUAzS">su YouTube</a>.</li>
+            <li><a href="https://www.youtube.com/playlist?list=PL2auRZg4svFYGoKC8F8f-SxPdWopMe7aL"><em>Tante care cose</em></a>, progetto indipendente: solo notizie belle, storie e persone dal mondo del sociale.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-book"/></svg>Fumetto</h3>
+          <p>La sceneggiatura di <a href="https://www.amazon.it/dp/B00CYDVZF0"><em>Antonino Caponnetto. Non è finito tutto</em></a> (<a href="https://www.roundrobineditrice.it/luca-salici/">Round Robin</a>), disegni di Luca Ferrara, prefazione di Andrea Camilleri. <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">Il booktrailer</a>.</p>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-film"/></svg>Documentario</h3>
+          <p><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA"><em>La linea della palma</em></a>, sulle regionali siciliane del 2012, con Corrado Fortuna e Gaspare Pellegrino. <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">L'intervista</a>.</p>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-tv"/></svg>Televisione</h3>
+          <p>Redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> su TV2000 con Alessandro Sortino, e de <em>Il Programma del Secolo</em> con Michele La Ginestra. Due servizi: <a href="https://www.youtube.com/watch?v=7ITRk3UYHFw"><em>Sicilia tropicale</em></a> e <a href="https://www.youtube.com/watch?v=2r0k7rrwvJ4"><em>Homo georgicus</em></a>.</p>
+        </div>
+        <div class="panel span3">
+          <h3><svg class="ico sm"><use href="#i-grid"/></svg>Art direction</h3>
+          <p>Ho impaginato giornali prima di dirigerne la comunicazione: <a href="https://qds.it/"><em>Il Quotidiano di Sicilia</em></a>, <em>Nuovo Paese Sera</em> (il progetto grafico del mensile, con Avenida), infografiche, ebook.</p>
+        </div>
+        <div class="panel span3">
+          <h3><svg class="ico sm"><use href="#i-play"/></svg>In video</h3>
+          <div class="duo"><div>
+          <p>Qualche cosa che ho fatto davanti o dietro una telecamera.</p>
+          <ul class="vids">
+            <li><a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Mandiamo in Pensione Orioles</a> <span>il video della campagna</span></li>
+            <li><a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">In tv con Riccardo Orioles</a> <span>una puntata insieme</span></li>
+            <li><a href="https://www.youtube.com/watch?v=IKea2xslBs4">Intervista a James Senese</a> <span>il sassofonista di Napoli</span></li>
+            <li><a href="https://www.youtube.com/watch?v=TAEOT6cax6E">Ai vertici antimafia</a> <span>un intervento</span></li>
+            <li><a href="https://www.youtube.com/watch?v=-jK7X73sXcg">elesicilia35</a> <span>l'evento che ho organizzato sulle elezioni siciliane 2012</span></li>
+            <li><a href="https://www.youtube.com/watch?v=9xeVS5Fhqvk">GoFundMe e gaming</a> <span>un intervento</span></li>
+            <li><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">La linea della palma</a> <span>il documentario integrale</span></li>
+            <li><a href="https://www.youtube.com/watch?v=WJioSjvjIRw">Il fumetto su Caponnetto</a> <span>la presentazione in diretta</span></li>
+          </ul>
+          </div>
+          <figure class="photo"><img src="foto-tv-2017.jpg" alt="Schermo tv: Luca Salici, giornalista, ospite della rassegna stampa del 14 gennaio 2017" width="461" height="461" loading="lazy"><figcaption>In tv per la rassegna stampa, 14 gennaio 2017</figcaption></figure>
+          </div>
+        </div>
+        <div class="panel span3">
+          <h3><svg class="ico sm"><use href="#i-board"/></svg>Formare</h3>
+          <div class="duo rev"><div>
+          <p>Tutor per tre edizioni del <a href="https://www.ivg.it/?p=92332">corso di giornalismo ambientale Laura Conti</a> (<a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a>, Legambiente) al campus di Savona, e organizzazione del Forum QualEnergia. Oggi formo le persone del mio team, e vorrei farlo sempre di più.</p>
+          </div>
+          <figure class="photo"><img src="foto-borsellino.jpg" alt="Luca parla al microfono a un gruppo di ragazzi con cappellini colorati, davanti al Centro Paolo Borsellino di Palermo, con le tavole del fumetto esposte" width="720" height="720" loading="lazy"><figcaption>Palermo, Centro Paolo Borsellino: il fumetto su Caponnetto raccontato ai ragazzi</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Seconda Visione -->
+  <section class="section" id="seconda-visione">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Seconda Visione</h2>
+          <p class="deck">Mafie e antimafia raccontate attraverso l'immaginario: serie, film, musica, libri, videogiochi. Per daSud Mediacivico.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-crt"/></svg>
+      </div>
+      <div class="langs">
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-mic"/></svg>Il podcast</h3>
+          <p><em>Seconda Visione</em> è il videopodcast di daSud Mediacivico mafie e antimafia raccontate attraverso serie tv, film, documentari, musica, libri e videogiochi. Una scena a puntata, e come è entrata nell'immaginario.</p>
+          <ul class="links">
+            <li><a href="https://www.youtube.com/playlist?list=PLrhSYMpNl0w2W7Lztkt4-vruyoDrzUAzS">Playlist su YouTube</a></li>
+            <li><a href="https://open.spotify.com/show/0d5cqR3AgxupfrmF4GCjVX">Su Spotify</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-pen"/></svg>La rubrica</h3>
+          <p><em>Appunti di Seconda Visione</em>, sulla Substack di daSud Mediacivico. Ogni martedì prendo un frame del podcast e racconto quello che nella puntata non c'è.</p>
+          <ul class="links">
+            <li><a href="https://dasudmediacivico.substack.com/s/appunti-di-seconda-visione">Leggi la rubrica</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><svg class="ico sm"><use href="#i-play"/></svg>La Banda</h3>
+          <p><em>La Banda</em> è un altro videopodcast di daSud, ideato e condotto da Danilo Chirico. Sono uno dei suonatori della banda.</p>
+          <ul class="links">
+            <li><a href="https://www.youtube.com/playlist?list=PLrhSYMpNl0w1w-9oraCIgnOzdHbqNHGqd">Playlist su YouTube</a></li>
+          </ul>
+        </div>
+        <div class="panel span3 raised">
+          <p>Tutto il lavoro di daSud Mediacivico è su Substack: «L'antimafia ha qualcosa da dire».</p>
+          <a class="btn" href="https://dasudmediacivico.substack.com/" style="align-self:flex-start">Leggi il Substack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giocare e sperimentare -->
+  <section class="section play" id="giocare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Giocare e sperimentare</h2>
+          <p class="deck">Il videogioco è una delle forme di espressione culturale più sottovalutate del nostro tempo. Lo racconto come racconto il cinema, la politica o il sociale.</p>
+        </div>
+        <svg class="spot" aria-hidden="true"><use href="#s-crt"/></svg>
+      </div>
+      <div class="grid">
+        <div class="side">
+          <div class="panel raised" style="display:flex;flex-direction:column;gap:1rem">
+          <div>
+            <p class="note">Instagram</p>
+            <h3>@frigogames</h3>
+            <p>La mia vita da gamer, un post alla volta: quello che gioco, quello che compro, quello che mi ricordo. È il posto dove parlo di videogiochi più spesso e più volentieri, con la sensibilità di un genitore gamer, la cultura pop e l'occhio di chi vive il medium dagli anni Ottanta.</p>
+            <p>Se cerchi me fuori dal lavoro, sono lì.</p>
+          </div>
+          <a class="btn" href="https://www.instagram.com/frigogames" style="align-self:flex-start">Seguimi su @frigogames</a>
+        </div>
+
+          <div class="panel">
+            <h3><svg class="ico sm" style="vertical-align:-6px;margin-right:.5rem"><use href="#i-spark"/></svg>Sperimentare</h3>
+            <p>La tecnologia mi è sempre piaciuta; oggi mi interessa l'intelligenza artificiale. La uso ogni giorno per togliere lavoro ripetitivo a me e al team e per capire cosa cambia, davvero, nel modo di raccontare. Ne parlo volentieri.</p>
+          </div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <p class="note">Videogiochi</p>
+            <h3>Qualche pezzo lungo</h3>
+            <p>Ogni tanto scrivo di videogiochi, per guardarli come forma di cultura e arte.</p>
+            <ul class="pieces">
+              <li><a href="https://gamecvlt.it/nintendo-alfabeto-del-gaming/">Nintendo Difference: un percorso di formazione</a> <span>cosa cambia quando a giocare è anche tuo figlio</span></li>
+              <li><a href="https://dasudmediacivico.substack.com/p/aspettando-gta-6-dal-19-novembre">Aspettando GTA 6</a> <span>da Seconda Visione: tredici anni di attesa e una domanda per chi ha dei figli</span></li>
+              <li><a href="https://dasudmediacivico.substack.com/p/ma-sapete-come-ha-fatto-e-fa-fortuna">Ma sapete come ha fatto e fa fortuna Nvidia? C'entrano i videogiochi</a> <span>da Seconda Visione</span></li>
+              <li><a href="https://www.instagram.com/stories/highlights/18103807747934844/">Qualche news, su @frigogames</a> <span>nelle storie in evidenza su Instagram</span></li>
+              <li><a href="https://gamecvlt.it/final-fantasy-xiv/">Il mio viaggio con Final Fantasy XIV</a> <span>diario di un nuovo giocatore</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Percorso -->
+  <section class="section" id="percorso">
+    <div class="wrap">
+      <h2>Percorso</h2>
+      <p class="deck">Dall'ultima tappa alla prima.</p>
+      <ol class="timeline">
+        <li><span class="year">Dal 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Entro come media campaigner; oggi Communications Director per dieci paesi europei e il Messico.</p></li>
+        <li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Università Niccolò Cusano</a>.</p></li>
+        <li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
+        <li><span class="year">2016–2018</span><p>Consulente di comunicazione e digital strategy: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
+        <li><span class="year">2016–2017</span><p><a href="https://www.cri.it/">Croce Rossa Italiana</a>, giornalista e content strategist.</p></li>
+        <li><span class="year">2015–2017</span><p>TV2000, redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> e de <em>Il Programma del Secolo</em>.</p></li>
+        <li><span class="year">2013–2015</span><p>Camera dei Deputati, portavoce dell'on. Celeste Costantino.</p></li>
+        <li><span class="year">2011–2014</span><p>Nuovo Paese Sera, redattore, art director, social media e infografica.</p></li>
+        <li><span class="year">2010–2012</span><p><a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a> (Legambiente): corso Laura Conti e Forum QualEnergia.</p></li>
+        <li><span class="year">2007–2009</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, giornalista, art director e grafico editoriale.</p></li>
+        <li><span class="year">2001–2007</span><p><a href="https://www.unict.it/">Università di Catania</a>, Scienze della comunicazione (110 e lode), ed Erasmus a Girona. Poi <a href="https://www.unisi.it/">Siena</a>, laurea magistrale in Teoria della comunicazione e tecniche dei linguaggi persuasivi, con una tesi su <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> di Giuseppe Fava.</p></li>
+        <li><span class="year">In parallelo</span><p><a href="http://www.dasud.it/">daSud</a>: campagne, il fumetto su Caponnetto, il documentario. I podcast di <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a>. Dal 2002 la firma da giornalista.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section class="section contact" id="contatti">
+    <div class="wrap">
+      <h2>Contatti</h2>
+      <p class="deck">Per un progetto, un'intervista, un consiglio a chi comincia, o per parlare di videogiochi.</p>
+      <div class="two">
+        <div class="panel raised">
+          <h3>Scrivimi</h3>
+          <p>Il modo più semplice è un messaggio su LinkedIn. Rispondo in italiano, inglese e spagnolo.</p>
+          <ul class="ways">
+            <li><a href="https://www.linkedin.com/in/lucasalici/"><svg class="ico sm"><use href="#i-link"/></svg>LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Seguimi</h3>
+          <p>Tre profili: quello di tutti i giorni, quello da gamer, e Facebook per chi mi segue da più tempo.</p>
+          <ul class="ways">
+            <li><a href="https://www.instagram.com/lucasalici"><svg class="ico sm"><use href="#i-camera"/></svg>@lucasalici</a></li>
+            <li><a href="https://www.instagram.com/frigogames"><svg class="ico sm"><use href="#i-pad"/></svg>@frigogames</a></li>
+            <li><a href="https://www.facebook.com/lucasalici"><svg class="ico sm"><use href="#i-fb"/></svg>Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-logo"><a href="#top"><img src="logo.svg" alt="Luca Salici" width="150" height="190"></a></div>
+  <div class="wrap">
+    <span>© 2026 Luca Salici. Una pagina HTML, nessun database. Fatta a Roma. <a href="en.html" hreflang="en" lang="en">English version</a></span>
+    <span><a href="#top">Torna su</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
