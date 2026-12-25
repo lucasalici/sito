@@ -337,9 +337,6 @@ details.more[open]>summary{margin-bottom:var(--gap)}
 details.more.inline{margin-top:1rem}
 details.more.inline[open]>summary{margin-bottom:.6rem}
 details.more.inline .vids{margin-top:0}
-details.more.tl{margin:.2rem 0 0 0}
-details.more.tl .timeline{border-left:0;margin-top:0}
-details.more.tl .timeline li:first-child::before{display:block}
 
 /* --- Indice su telefono --- */
 .nav .mn{display:none}
@@ -353,6 +350,23 @@ details.more.tl .timeline li:first-child::before{display:block}
   .nav.open li a{display:block;font-size:1.1rem;padding:.75rem 0;border-bottom:0}
   .nav.open li+li{border-top:1.5px dashed var(--ink)}
   .nav.open li a.lang{display:inline-block;margin:.6rem 0 0;padding:.3rem .8rem}
+}
+
+/* --- Percorso su due colonne --- */
+.timeline{column-count:2;column-gap:3.2rem;border-left:0}
+.timeline li{break-inside:avoid;border-left:var(--bw) solid var(--ink)}
+.timeline li:nth-child(7){break-before:column}
+.tl-toggle{position:absolute;opacity:0;pointer-events:none}
+.tl-btn{display:none}
+@media (max-width:860px){
+  .timeline{column-count:1}
+  .timeline li:nth-child(7){break-before:auto}
+  .tl-btn{display:inline-block;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%;color:var(--ink);background:var(--panel);border:var(--bw) solid var(--ink);padding:.55rem 1.1rem;box-shadow:4px 4px 0 var(--accent);margin-top:.4rem}
+  .tl-btn::before{content:"+";display:inline-block;width:1.1em;font-weight:800}
+  .tl-toggle:checked~.tl-btn::before{content:"\2212"}
+  .tl-toggle:focus-visible~.tl-btn{outline:3px solid var(--accent);outline-offset:3px}
+  .tl-toggle:not(:checked)~.timeline li:nth-child(n+5){display:none}
+  .tl-toggle:not(:checked)~.timeline li:nth-child(4){padding-bottom:1.5rem}
 }
 </style>
 </head>
@@ -916,14 +930,12 @@ details.more.tl .timeline li:first-child::before{display:block}
     <div class="wrap">
       <h2>Percorso</h2>
       <p class="deck">Dall'ultima tappa alla prima.</p>
+      <input class="tl-toggle" type="checkbox" id="tl-more" aria-label="Le tappe precedenti">
       <ol class="timeline">
 <li><span class="year">Dal 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Entro come media campaigner; oggi Communications Director per dieci paesi europei e il Messico.</p></li>
 <li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Università Niccolò Cusano</a>.</p></li>
 <li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
 <li><span class="year">2016-18</span><p>Consulente di comunicazione e digital strategy: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
-</ol>
-<details class="more tl"><summary>Le tappe precedenti</summary>
-<ol class="timeline">
 <li><span class="year">2016-17</span><p><a href="https://www.cri.it/">Croce Rossa Italiana</a>, giornalista e content strategist.</p></li>
 <li><span class="year">2015-17</span><p>TV2000, redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> e de <em>Il Programma del Secolo</em>.</p></li>
 <li><span class="year">2013-15</span><p>Camera dei Deputati, portavoce dell'on. Celeste Costantino.</p></li>
@@ -932,8 +944,8 @@ details.more.tl .timeline li:first-child::before{display:block}
 <li><span class="year">2007-09</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, giornalista, art director e grafico editoriale.</p></li>
 <li><span class="year">2001-07</span><p><a href="https://www.unict.it/">Università di Catania</a>, Scienze della comunicazione (110 e lode), ed Erasmus a Girona. Poi <a href="https://www.unisi.it/">Siena</a>, laurea magistrale in Teoria della comunicazione e tecniche dei linguaggi persuasivi, con una tesi su <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> di Giuseppe Fava.</p></li>
 <li><span class="year">In parallelo</span><p><a href="http://www.dasud.it/">daSud</a>: campagne, il fumetto su Caponnetto, il documentario. I podcast di <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a>. Dal 2002 la firma da giornalista.</p></li>
-</ol>
-</details>
+      </ol>
+      <label class="tl-btn" for="tl-more">Le tappe precedenti</label>
     </div>
   </section>
 
