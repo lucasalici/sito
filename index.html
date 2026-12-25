@@ -368,6 +368,39 @@ details.more.inline .vids{margin-top:0}
   .tl-toggle:not(:checked)~.timeline li:nth-child(n+5){display:none}
   .tl-toggle:not(:checked)~.timeline li:nth-child(4){padding-bottom:1.5rem}
 }
+
+/* --- Meno bianchi --- */
+.section{padding:3.4rem 0}
+.sec-head{margin-bottom:1.6rem}
+.cards,.langs{align-items:start}
+.card .role{margin-top:0}
+.card.cover .body{min-height:0}
+.card.cover .body .role{margin-top:.2rem}
+.contact .two{align-items:start}
+.form{grid-template-columns:1fr 1fr;gap:.7rem .9rem;margin-top:.2rem}
+.form>label:nth-of-type(n+3),.form>.sendrow,.form>.ferr,.form>.fnote{grid-column:1/-1}
+.form textarea{min-height:6.5rem}
+.form .sendrow{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.2rem}
+.contact .panel{gap:.4rem}
+.contact .ways{margin-top:.4rem}
+@media (max-width:600px){
+  .section{padding:2.6rem 0}
+  .form{grid-template-columns:1fr}
+}
+
+/* --- Storie a colonne, senza vuoti --- */
+.cards{display:block;column-count:2;column-gap:var(--gap)}
+.cards>.card{break-inside:avoid;margin:0 0 var(--gap)}
+.cards>.card.wide{column-span:all}
+@media (max-width:860px){.cards{column-count:1}}
+
+/* --- Formare, Art direction, In video su tre colonne --- */
+.langs .col3 .duo,.langs .col3 .duo.rev{grid-template-columns:minmax(0,1fr)}
+.langs .col3 .duo.rev .photo{order:0}
+.langs .col3 .vids{grid-template-columns:minmax(0,1fr)}
+.langs .col3 .vids li:nth-child(2){border-top:1.5px dashed var(--ink)}
+.langs .col3 .photo{max-width:none;margin:0}
+.langs .col3 .photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
 </style>
 </head>
 <body>
@@ -782,11 +815,19 @@ details.more.inline .vids{margin-top:0}
           <h3><svg class="ico sm"><use href="#i-tv"/></svg>Televisione</h3>
           <p>Redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> su TV2000 con Alessandro Sortino, e de <em>Il Programma del Secolo</em> con Michele La Ginestra. Due servizi: <a href="https://www.youtube.com/watch?v=7ITRk3UYHFw"><em>Sicilia tropicale</em></a> e <a href="https://www.youtube.com/watch?v=2r0k7rrwvJ4"><em>Homo georgicus</em></a>.</p>
         </div>
-        <div class="panel span3">
+        <div class="panel col3">
+          <h3><svg class="ico sm"><use href="#i-board"/></svg>Formare</h3>
+          <div class="duo rev"><div>
+          <p>Tutor per tre edizioni del <a href="https://www.ivg.it/?p=92332">corso di giornalismo ambientale Laura Conti</a> (<a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a>, Legambiente) al campus di Savona, e organizzazione del Forum QualEnergia. Oggi formo le persone del mio team, e vorrei farlo sempre di più.</p>
+          </div>
+          <figure class="photo"><img src="foto-borsellino.jpg" alt="Luca parla al microfono a un gruppo di ragazzi con cappellini colorati, davanti al Centro Paolo Borsellino di Palermo, con le tavole del fumetto esposte" width="720" height="720" loading="lazy"><figcaption>Palermo, Centro Paolo Borsellino: il fumetto su Caponnetto raccontato ai ragazzi</figcaption></figure>
+          </div>
+        </div>
+        <div class="panel col3">
           <h3><svg class="ico sm"><use href="#i-grid"/></svg>Art direction</h3>
           <p>Ho impaginato giornali prima di dirigerne la comunicazione: <a href="https://qds.it/"><em>Il Quotidiano di Sicilia</em></a>, <em>Nuovo Paese Sera</em> (il progetto grafico del mensile, con Avenida), infografiche, ebook.</p>
         </div>
-        <div class="panel span3">
+        <div class="panel col3">
           <h3><svg class="ico sm"><use href="#i-play"/></svg>In video</h3>
           <div class="duo"><div>
           <p>Qualche cosa che ho fatto davanti o dietro una telecamera.</p>
@@ -806,14 +847,6 @@ details.more.inline .vids{margin-top:0}
 </details>
           </div>
           <figure class="photo"><img src="foto-tv-2017.jpg" alt="Schermo tv: Luca Salici, giornalista, ospite della rassegna stampa del 14 gennaio 2017" width="461" height="461" loading="lazy"><figcaption>In tv per la rassegna stampa, 14 gennaio 2017</figcaption></figure>
-          </div>
-        </div>
-        <div class="panel span3">
-          <h3><svg class="ico sm"><use href="#i-board"/></svg>Formare</h3>
-          <div class="duo rev"><div>
-          <p>Tutor per tre edizioni del <a href="https://www.ivg.it/?p=92332">corso di giornalismo ambientale Laura Conti</a> (<a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a>, Legambiente) al campus di Savona, e organizzazione del Forum QualEnergia. Oggi formo le persone del mio team, e vorrei farlo sempre di più.</p>
-          </div>
-          <figure class="photo"><img src="foto-borsellino.jpg" alt="Luca parla al microfono a un gruppo di ragazzi con cappellini colorati, davanti al Centro Paolo Borsellino di Palermo, con le tavole del fumetto esposte" width="720" height="720" loading="lazy"><figcaption>Palermo, Centro Paolo Borsellino: il fumetto su Caponnetto raccontato ai ragazzi</figcaption></figure>
           </div>
         </div>
       </div>
@@ -963,9 +996,9 @@ details.more.inline .vids{margin-top:0}
             <label>Nome<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
             <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
             <label>Messaggio<textarea name="message" required minlength="20" maxlength="2000" rows="6"></textarea></label>
-            <div class="h-captcha" data-captcha="true"></div>
             <p class="ferr" id="form-err" role="alert" hidden></p>
-            <button class="btn" type="submit">Invia</button>
+            <div class="sendrow"><div class="h-captcha" data-captcha="true"></div>
+            <button class="btn" type="submit">Invia</button></div>
             <p class="fnote">Uso nome, email e messaggio solo per risponderti tramite Web3Forms.</p>
           </form>
           <script src="https://web3forms.com/client/script.js" async defer></script>
