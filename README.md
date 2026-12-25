@@ -1,3 +1,5 @@
+[![Il logo lucasalici: un vulcano con una virgoletta che esce dal cratere](anteprima.png)](https://www.lucasalici.it/)
+
 # lucasalici.it
 
 ### Un sito personale, in italiano e in inglese
