@@ -229,6 +229,15 @@ a.chip:hover{background:var(--accent);color:var(--ink)}
 .play .pieces li:first-child{border-top:0}
 .play .pieces span{color:var(--muted);font-size:.9rem}
 
+/* --- Progetti: icone delle app --- */
+.projects{display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap;margin-top:var(--gap)}
+.projects h3{margin:0}
+.projects .apps{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.projects .apps li{display:block;width:64px;height:64px;border:var(--bw) solid var(--ink);border-radius:15px;box-shadow:3px 3px 0 var(--accent);background:var(--panel)}
+.projects .apps img{width:100%;height:100%;border-radius:12px}
+.projects .all{margin-left:auto;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%}
+@media (max-width:600px){.projects .all{margin-left:0}}
+
 /* --- Percorso --- */
 .timeline{list-style:none;margin:0;padding:0;border-left:var(--bw) solid var(--ink)}
 .timeline li{position:relative;padding:0 0 1.5rem 1.6rem}
@@ -414,6 +423,7 @@ footer a{color:var(--muted)}
       <li><a href="#languages">Languages</a></li>
       <li><a href="#seconda-visione">Podcast</a></li>
       <li><a href="#playing">Playing</a></li>
+      <li><a href="progetti/">Projects</a></li>
       <li><a href="#path">Path</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="lang" href="index.html" hreflang="it" lang="it">Italiano</a></li>
@@ -818,6 +828,18 @@ footer a{color:var(--muted)}
             </ul>
           </div>
         </div>
+      <div class="panel projects">
+        <h3>Projects</h3>
+        <ul class="apps">
+          <li title="Il Regno dei 100 Gelati"><img src="progetti/img/100gelati-icona.png" alt="Il Regno dei 100 Gelati" width="72" height="72" loading="lazy"></li>
+          <li title="Come ti senti oggi?"><img src="progetti/img/cometisentioggi-icona.png" alt="Come ti senti oggi?" width="72" height="72" loading="lazy"></li>
+          <li title="L'Etna che suona"><img src="progetti/img/etnachesuona-icona.png" alt="L'Etna che suona" width="72" height="72" loading="lazy"></li>
+          <li title="Ronf!"><img src="progetti/img/ronf-icona.png" alt="Ronf!" width="72" height="72" loading="lazy"></li>
+          <li title="Rice Power"><img src="progetti/img/rice-power-icona.png" alt="Rice Power" width="72" height="72" loading="lazy"></li>
+          <li title="Rice Power Survivors"><img src="progetti/img/rice-power-survivors-icona.png" alt="Rice Power Survivors" width="72" height="72" loading="lazy"></li>
+        </ul>
+        <a class="all" href="progetti/">All projects</a>
+      </div>
       </div>
     </div>
   </section>
