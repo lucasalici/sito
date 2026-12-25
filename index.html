@@ -410,6 +410,20 @@ details.more.inline .vids{margin-top:0}
 #seconda-visione .span3{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem}
 #seconda-visione .span3 p{margin:0}
 #seconda-visione .span3 .btn{align-self:center!important}
+
+/* --- Linguaggi: tre colonne a incastro, fondi allineati --- */
+.tetris{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.tetris .stack{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.tetris .stack>.panel:last-child{flex:1}
+.tetris .photo img{aspect-ratio:16/9!important}
+@media (max-width:900px){.tetris{grid-template-columns:minmax(0,1fr)}.tetris .stack{display:contents}.tetris .stack>.panel:last-child{flex:none}}
+
+.tetris .duo,.tetris .duo.rev{grid-template-columns:minmax(0,1fr)}
+.tetris .duo.rev .photo{order:0}
+.tetris .vids{grid-template-columns:minmax(0,1fr)}
+.tetris .vids li:nth-child(2){border-top:1.5px dashed var(--ink)}
+.tetris .photo{max-width:none;margin:0}
+.tetris .photo img{width:100%;height:auto;object-fit:cover;object-position:50% 35%}
 </style>
 </head>
 <body>
@@ -812,19 +826,9 @@ details.more.inline .vids{margin-top:0}
             <li><a href="https://www.youtube.com/playlist?list=PL2auRZg4svFYGoKC8F8f-SxPdWopMe7aL"><em>Tante care cose</em></a>, progetto indipendente: solo notizie belle, storie e persone dal mondo del sociale.</li>
           </ul>
         </div>
-        <div class="panel">
-          <h3><svg class="ico sm"><use href="#i-book"/></svg>Fumetto</h3>
-          <p>La sceneggiatura di <a href="https://www.amazon.it/dp/B00CYDVZF0"><em>Antonino Caponnetto. Non è finito tutto</em></a> (<a href="https://www.roundrobineditrice.it/luca-salici/">Round Robin</a>), disegni di Luca Ferrara, prefazione di Andrea Camilleri. <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">Il booktrailer</a>.</p>
-        </div>
-        <div class="panel">
-          <h3><svg class="ico sm"><use href="#i-film"/></svg>Documentario</h3>
-          <p><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA"><em>La linea della palma</em></a>, sulle regionali siciliane del 2012, con Corrado Fortuna e Gaspare Pellegrino. <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">L'intervista</a>.</p>
-        </div>
-        <div class="panel">
-          <h3><svg class="ico sm"><use href="#i-tv"/></svg>Televisione</h3>
-          <p>Redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> su TV2000 con Alessandro Sortino, e de <em>Il Programma del Secolo</em> con Michele La Ginestra. Due servizi: <a href="https://www.youtube.com/watch?v=7ITRk3UYHFw"><em>Sicilia tropicale</em></a> e <a href="https://www.youtube.com/watch?v=2r0k7rrwvJ4"><em>Homo georgicus</em></a>.</p>
-        </div>
-        <div class="panel col3">
+        <div class="tetris">
+<div class="stack">
+<div class="panel">
           <h3><svg class="ico sm"><use href="#i-board"/></svg>Formare</h3>
           <div class="duo rev"><div>
           <p>Tutor per tre edizioni del <a href="https://www.ivg.it/?p=92332">corso di giornalismo ambientale Laura Conti</a> (<a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a>, Legambiente) al campus di Savona, e organizzazione del Forum QualEnergia. Oggi formo le persone del mio team, e vorrei farlo sempre di più.</p>
@@ -832,11 +836,27 @@ details.more.inline .vids{margin-top:0}
           <figure class="photo"><img src="foto-borsellino.jpg" alt="Luca parla al microfono a un gruppo di ragazzi con cappellini colorati, davanti al Centro Paolo Borsellino di Palermo, con le tavole del fumetto esposte" width="720" height="720" loading="lazy"><figcaption>Palermo, Centro Paolo Borsellino: il fumetto su Caponnetto raccontato ai ragazzi</figcaption></figure>
           </div>
         </div>
-        <div class="panel col3">
+<div class="panel">
+          <h3><svg class="ico sm"><use href="#i-film"/></svg>Documentario</h3>
+          <p><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA"><em>La linea della palma</em></a>, sulle regionali siciliane del 2012, con Corrado Fortuna e Gaspare Pellegrino. <a href="https://lavocedinewyork.com/people/2015/11/29/la-linea-della-palma-disillusioni-siciliane/">L'intervista</a>.</p>
+        </div>
+</div>
+<div class="stack">
+<div class="panel">
+          <h3><svg class="ico sm"><use href="#i-book"/></svg>Fumetto</h3>
+          <p>La sceneggiatura di <a href="https://www.amazon.it/dp/B00CYDVZF0"><em>Antonino Caponnetto. Non è finito tutto</em></a> (<a href="https://www.roundrobineditrice.it/luca-salici/">Round Robin</a>), disegni di Luca Ferrara, prefazione di Andrea Camilleri. <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">Il booktrailer</a>.</p>
+        </div>
+<div class="panel">
           <h3><svg class="ico sm"><use href="#i-grid"/></svg>Art direction</h3>
           <p>Ho impaginato giornali prima di dirigerne la comunicazione: <a href="https://qds.it/"><em>Il Quotidiano di Sicilia</em></a>, <em>Nuovo Paese Sera</em> (il progetto grafico del mensile, con Avenida), infografiche, ebook.</p>
         </div>
-        <div class="panel col3">
+<div class="panel">
+          <h3><svg class="ico sm"><use href="#i-tv"/></svg>Televisione</h3>
+          <p>Redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> su TV2000 con Alessandro Sortino, e de <em>Il Programma del Secolo</em> con Michele La Ginestra. Due servizi: <a href="https://www.youtube.com/watch?v=7ITRk3UYHFw"><em>Sicilia tropicale</em></a> e <a href="https://www.youtube.com/watch?v=2r0k7rrwvJ4"><em>Homo georgicus</em></a>.</p>
+        </div>
+</div>
+<div class="stack">
+<div class="panel">
           <h3><svg class="ico sm"><use href="#i-play"/></svg>In video</h3>
           <div class="duo"><div>
           <p>Qualche cosa che ho fatto davanti o dietro una telecamera.</p>
@@ -858,6 +878,8 @@ details.more.inline .vids{margin-top:0}
           <figure class="photo"><img src="foto-tv-2017.jpg" alt="Schermo tv: Luca Salici, giornalista, ospite della rassegna stampa del 14 gennaio 2017" width="461" height="461" loading="lazy"><figcaption>In tv per la rassegna stampa, 14 gennaio 2017</figcaption></figure>
           </div>
         </div>
+</div>
+</div>
       </div>
     </div>
   </section>
