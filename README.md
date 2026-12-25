@@ -4,7 +4,7 @@
 
 ### Un sito personale, in italiano e in inglese
 
-Un sito essenziale per raccogliere attività, esperienze e progetti. Due versioni linguistiche, una struttura diretta e una grafica costruita intorno a tipografia, colori e illustrazioni.
+Il mio sito personale, in italiano e in inglese. Una pagina sola con attività, esperienze e progetti, disegnata con tipografia, colori e illustrazioni.
 
 **[Visita lucasalici.it](https://www.lucasalici.it/)**
 
@@ -13,6 +13,7 @@ Un sito essenziale per raccogliere attività, esperienze e progetti. Due version
 - La versione italiana in `index.html`.
 - La versione inglese in `en.html`.
 - Una presentazione dei percorsi professionali e dei progetti.
+- La pagina dei progetti in `progetti/index.html`, con le anteprime e i link per giocare, leggere e ascoltare.
 - Un dominio personalizzato configurato per GitHub Pages.
 
 ## Com'è fatto
