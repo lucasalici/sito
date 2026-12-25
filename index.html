@@ -230,13 +230,14 @@ a.chip:hover{background:var(--accent);color:var(--ink)}
 .play .pieces span{color:var(--muted);font-size:.9rem}
 
 /* --- Progetti: icone delle app --- */
-.projects{display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap;margin-top:var(--gap)}
+.projects{margin-top:var(--gap)}
+.projects .head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem}
 .projects h3{margin:0}
-.projects .apps{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.projects .apps li{display:block;width:64px;height:64px;border:var(--bw) solid var(--ink);border-radius:15px;box-shadow:3px 3px 0 var(--accent);background:var(--panel)}
+.projects .all{font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%}
+.projects .apps{display:grid;grid-template-columns:repeat(6,minmax(0,96px));justify-content:space-between;gap:.5rem;list-style:none;margin:0;padding:0}
+.projects .apps li{aspect-ratio:1/1;border:var(--bw) solid var(--ink);border-radius:15px;box-shadow:3px 3px 0 var(--accent);background:var(--panel)}
 .projects .apps img{width:100%;height:100%;border-radius:12px}
-.projects .all{margin-left:auto;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%}
-@media (max-width:600px){.projects .all{margin-left:0}}
+@media (max-width:600px){.projects .apps li{border-width:2px;border-radius:12px;box-shadow:2px 2px 0 var(--accent)}.projects .apps img{border-radius:9px}}
 
 /* --- Percorso --- */
 .timeline{list-style:none;margin:0;padding:0;border-left:var(--bw) solid var(--ink)}
@@ -829,7 +830,10 @@ footer a{color:var(--muted)}
           </div>
         </div>
       <div class="panel projects">
-        <h3>Progetti</h3>
+        <div class="head">
+          <h3>Progetti</h3>
+          <a class="all" href="progetti/">Tutti i progetti</a>
+        </div>
         <ul class="apps">
           <li title="Il Regno dei 100 Gelati"><img src="progetti/img/100gelati-icona.png" alt="Il Regno dei 100 Gelati" width="72" height="72" loading="lazy"></li>
           <li title="Come ti senti oggi?"><img src="progetti/img/cometisentioggi-icona.png" alt="Come ti senti oggi?" width="72" height="72" loading="lazy"></li>
@@ -838,7 +842,6 @@ footer a{color:var(--muted)}
           <li title="Rice Power"><img src="progetti/img/rice-power-icona.png" alt="Rice Power" width="72" height="72" loading="lazy"></li>
           <li title="Rice Power Survivors"><img src="progetti/img/rice-power-survivors-icona.png" alt="Rice Power Survivors" width="72" height="72" loading="lazy"></li>
         </ul>
-        <a class="all" href="progetti/">Tutti i progetti</a>
       </div>
       </div>
     </div>
