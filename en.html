@@ -324,6 +324,36 @@ footer a{color:var(--muted)}
   .photos{grid-template-columns:1fr}
   .photos .photo{max-width:460px}
 }
+
+/* --- Tendine: contenuti lunghi chiusi --- */
+details.more{margin-top:var(--gap)}
+details.more>summary{list-style:none;cursor:pointer;display:inline-block;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%;color:var(--ink);background:var(--panel);border:var(--bw) solid var(--ink);padding:.55rem 1.1rem;box-shadow:4px 4px 0 var(--accent)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.1em;font-weight:800}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--accent)}
+details.more>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details.more[open]>summary{margin-bottom:var(--gap)}
+details.more.inline{margin-top:1rem}
+details.more.inline[open]>summary{margin-bottom:.6rem}
+details.more.inline .vids{margin-top:0}
+details.more.tl{margin:.2rem 0 0 0}
+details.more.tl .timeline{border-left:0;margin-top:0}
+details.more.tl .timeline li:first-child::before{display:block}
+
+/* --- Indice su telefono --- */
+.nav .mn{display:none}
+@media (max-width:900px){
+  .nav .wrap{align-items:center}
+  .nav .mn{display:inline-block;margin-left:auto;cursor:pointer;font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--ink);background:var(--panel);border:var(--bw) solid var(--ink);padding:.3rem .8rem;box-shadow:3px 3px 0 var(--accent)}
+  .nav .mn::after{content:" \25BE"}
+  .nav.open .mn::after{content:" \25B4"}
+  .nav ul{display:none;margin:0}
+  .nav.open ul{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:var(--bw) solid var(--ink);padding:.3rem 1.2rem 1rem;max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav.open li a{display:block;font-size:1.1rem;padding:.75rem 0;border-bottom:0}
+  .nav.open li+li{border-top:1.5px dashed var(--ink)}
+  .nav.open li a.lang{display:inline-block;margin:.6rem 0 0;padding:.3rem .8rem}
+}
 </style>
 </head>
 <body>
@@ -437,6 +467,7 @@ footer a{color:var(--muted)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Luca Salici"><svg class="logo" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="word" aria-hidden="true"><use href="#logo-word"/></svg></a>
+    <button class="mn" type="button" aria-expanded="false" aria-label="Open the menu">Menu</button>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#leading">Leading</a></li>
@@ -635,7 +666,10 @@ footer a{color:var(--muted)}
           <p>Five words about migration, used every day and almost never understood: migration, asylum, welcome, humanity, dialogue. The campaign gave them their meaning back, joining Treccani's <a href="https://www.treccani.it/leparolevalgono/">#leparolevalgono</a> with the Red Cross's #protecthumanity.</p>
           <p class="role"><b>My role:</b> concept and art direction. <a href="https://www.liberties.eu/en/stories/five-words-solidarity-campaign-italy/8698">The campaign as told by Liberties</a></p>
         </article>
-        <article class="panel card">
+      </div>
+      <details class="more"><summary>Four more stories</summary>
+<div class="cards">
+<article class="panel card">
           <p class="note">2015–2016, daSud, Terra! and terrelibere.org</p>
           <h3>#FilieraSporca</h3>
           <p>The report <a href="https://www.terrelibere.org/wp-content/uploads/2024/04/filierasporca_eng_01.pdf"><em>The orange slaves</em></a> traced the citrus supply chain of Sicily and Calabria from the fields to the shelves, and held big retail to account. In 2016 Italy passed <a href="https://www.greenme.it/ambiente/agricoltura/caporalato-responsabilita-aziende/">its law against forced labour in agriculture</a>. For Terra! I also worked on #ASTEnetevi, against double-downward auctions.</p>
@@ -667,7 +701,8 @@ footer a{color:var(--muted)}
             <p class="role"><b>My role:</b> script. <a href="https://www.amazon.it/dp/B00CYDVZF0">The book</a>, <a href="http://www.nonefinitotutto.it/">the project</a>, <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">the book trailer</a>, <a href="https://www.youtube.com/watch?v=WJioSjvjIRw">the live launch</a>, <a href="https://www.roundrobineditrice.it/luca-salici/">my author page at Round Robin</a></p>
           </div>
         </article>
-      </div>
+</div>
+</details>
     </div>
   </section>
 
@@ -702,13 +737,17 @@ footer a{color:var(--muted)}
           </div>
           <p style="margin-top:1rem">A few pieces, in Italian:</p>
           <ul class="vids">
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">A journalist's pension for Riccardo Orioles</a> <span>Gli Stati Generali, 2017</span></li>
-            <li><a href="https://www.glistatigenerali.com/esteri/geopolitica/liberate-gabriele-del-grande-serve-il-suo-sguardo-per-raccontare-il-sultanato-t/">Free Gabriele Del Grande</a> <span>Gli Stati Generali, 2017</span></li>
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/lavoro/tu-sei-giornalista-e-ti-tirano-le-pietre-da-fanpage-ai-cronisti-sotto-scorta/">You're a journalist and they throw stones at you</a> <span>Gli Stati Generali, 2018</span></li>
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/agroalimentare/i-mercati-rionali-di-roma-rischiano-scomparire/">Rome's neighbourhood markets are at risk</a> <span>Gli Stati Generali, 2018</span></li>
-            <li><a href="https://www.ilfattoquotidiano.it/2018/12/07/femminicidio-cio-che-avviene-dopo-non-e-facile-da-gestire-soprattutto-per-le-vittime-collaterali/4814686/">Femicide and its collateral victims</a> <span>Il Fatto Quotidiano, 2018</span></li>
-            <li><a href="https://www.ilfattoquotidiano.it/2019/04/15/greta-thunberg-arriva-a-roma-e-per-lei-e-pronto-un-palco-alimentato-a-pedali/5109855/">Greta Thunberg in Rome, on a pedal-powered stage</a> <span>Il Fatto Quotidiano, 2019</span></li>
-          </ul>
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">A journalist's pension for Riccardo Orioles</a> <span>Gli Stati Generali, 2017</span></li>
+<li><a href="https://www.glistatigenerali.com/esteri/geopolitica/liberate-gabriele-del-grande-serve-il-suo-sguardo-per-raccontare-il-sultanato-t/">Free Gabriele Del Grande</a> <span>Gli Stati Generali, 2017</span></li>
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/lavoro/tu-sei-giornalista-e-ti-tirano-le-pietre-da-fanpage-ai-cronisti-sotto-scorta/">You're a journalist and they throw stones at you</a> <span>Gli Stati Generali, 2018</span></li>
+</ul>
+<details class="more inline"><summary>Three more pieces</summary>
+<ul class="vids">
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/agroalimentare/i-mercati-rionali-di-roma-rischiano-scomparire/">Rome's neighbourhood markets are at risk</a> <span>Gli Stati Generali, 2018</span></li>
+<li><a href="https://www.ilfattoquotidiano.it/2018/12/07/femminicidio-cio-che-avviene-dopo-non-e-facile-da-gestire-soprattutto-per-le-vittime-collaterali/4814686/">Femicide and its collateral victims</a> <span>Il Fatto Quotidiano, 2018</span></li>
+<li><a href="https://www.ilfattoquotidiano.it/2019/04/15/greta-thunberg-arriva-a-roma-e-per-lei-e-pronto-un-palco-alimentato-a-pedali/5109855/">Greta Thunberg in Rome, on a pedal-powered stage</a> <span>Il Fatto Quotidiano, 2019</span></li>
+</ul>
+</details>
           <blockquote class="inq" lang="it">
             <p>«Ho lavorato come giornalista in televisione, testate online e quotidiani fatti di carta!»</p>
             <cite lang="en">"I've worked as a journalist in television, online outlets and newspapers made of paper!" From my bio on <a href="https://www.ilfattoquotidiano.it/autori/lsalici/">Il Fatto Quotidiano</a></cite>
@@ -742,15 +781,19 @@ footer a{color:var(--muted)}
           <div class="duo"><div>
           <p>A few things I've done in front of, or behind, a camera. All in Italian.</p>
           <ul class="vids">
-            <li><a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Mandiamo in Pensione Orioles</a> <span>the campaign video</span></li>
-            <li><a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">On TV with Riccardo Orioles</a> <span>an episode together</span></li>
-            <li><a href="https://www.youtube.com/watch?v=IKea2xslBs4">Interview with James Senese</a> <span>the saxophonist from Naples</span></li>
-            <li><a href="https://www.youtube.com/watch?v=TAEOT6cax6E">At the anti-mafia summits</a> <span>a talk</span></li>
-            <li><a href="https://www.youtube.com/watch?v=-jK7X73sXcg">elesicilia35</a> <span>the event I organised on the 2012 Sicilian elections</span></li>
-            <li><a href="https://www.youtube.com/watch?v=9xeVS5Fhqvk">GoFundMe and gaming</a> <span>a talk</span></li>
-            <li><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">La linea della palma</a> <span>the full documentary</span></li>
-            <li><a href="https://www.youtube.com/watch?v=WJioSjvjIRw">The Caponnetto graphic novel</a> <span>the live launch</span></li>
-          </ul>
+<li><a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Mandiamo in Pensione Orioles</a> <span>the campaign video</span></li>
+<li><a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">On TV with Riccardo Orioles</a> <span>an episode together</span></li>
+<li><a href="https://www.youtube.com/watch?v=IKea2xslBs4">Interview with James Senese</a> <span>the saxophonist from Naples</span></li>
+<li><a href="https://www.youtube.com/watch?v=TAEOT6cax6E">At the anti-mafia summits</a> <span>a talk</span></li>
+</ul>
+<details class="more inline"><summary>Four more videos</summary>
+<ul class="vids">
+<li><a href="https://www.youtube.com/watch?v=-jK7X73sXcg">elesicilia35</a> <span>the event I organised on the 2012 Sicilian elections</span></li>
+<li><a href="https://www.youtube.com/watch?v=9xeVS5Fhqvk">GoFundMe and gaming</a> <span>a talk</span></li>
+<li><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">La linea della palma</a> <span>the full documentary</span></li>
+<li><a href="https://www.youtube.com/watch?v=WJioSjvjIRw">The Caponnetto graphic novel</a> <span>the live launch</span></li>
+</ul>
+</details>
           </div>
           <figure class="photo"><img src="foto-tv-2017.jpg" alt="TV screen: Luca Salici, journalist, guest on the press review of 14 January 2017" width="461" height="461" loading="lazy"><figcaption>On TV for the press review, 14 January 2017</figcaption></figure>
           </div>
@@ -874,19 +917,23 @@ footer a{color:var(--muted)}
       <h2>Path</h2>
       <p class="deck">From the latest stop to the first.</p>
       <ol class="timeline">
-        <li><span class="year">Since 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Joined as a media campaigner; today Communications Director for ten European countries and Mexico.</p></li>
-        <li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Niccolò Cusano University</a>.</p></li>
-        <li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
-        <li><span class="year">2016–2018</span><p>Communications and digital strategy consultant: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
-        <li><span class="year">2016–2017</span><p><a href="https://www.cri.it/">Italian Red Cross</a>, journalist and content strategist.</p></li>
-        <li><span class="year">2015–2017</span><p>TV2000, writer on <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> and <em>Il Programma del Secolo</em>.</p></li>
-        <li><span class="year">2013–2015</span><p>Italian Chamber of Deputies, spokesperson for MP Celeste Costantino.</p></li>
-        <li><span class="year">2011–2014</span><p>Nuovo Paese Sera, editor, art director, social media and infographics.</p></li>
-        <li><span class="year">2010–2012</span><p><a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a> (Legambiente): Laura Conti course and QualEnergia Forum.</p></li>
-        <li><span class="year">2007–2009</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, journalist, art director and editorial designer.</p></li>
-        <li><span class="year">2001–2007</span><p><a href="https://www.unict.it/">University of Catania</a>, Communication Sciences (110 cum laude), and Erasmus in Girona. Then <a href="https://www.unisi.it/">Siena</a>, master's degree in Communication Theory and Persuasive Language, with a thesis on <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> by Giuseppe Fava.</p></li>
-        <li><span class="year">In parallel</span><p><a href="http://www.dasud.it/">daSud</a>: campaigns, the Caponnetto graphic novel, the documentary. The <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a> podcasts. Bylines as a journalist since 2002.</p></li>
-      </ol>
+<li><span class="year">Since 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Joined as a media campaigner; today Communications Director for ten European countries and Mexico.</p></li>
+<li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Niccolò Cusano University</a>.</p></li>
+<li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
+<li><span class="year">2016–2018</span><p>Communications and digital strategy consultant: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
+</ol>
+<details class="more tl"><summary>Earlier steps</summary>
+<ol class="timeline">
+<li><span class="year">2016–2017</span><p><a href="https://www.cri.it/">Italian Red Cross</a>, journalist and content strategist.</p></li>
+<li><span class="year">2015–2017</span><p>TV2000, writer on <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> and <em>Il Programma del Secolo</em>.</p></li>
+<li><span class="year">2013–2015</span><p>Italian Chamber of Deputies, spokesperson for MP Celeste Costantino.</p></li>
+<li><span class="year">2011–2014</span><p>Nuovo Paese Sera, editor, art director, social media and infographics.</p></li>
+<li><span class="year">2010–2012</span><p><a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a> (Legambiente): Laura Conti course and QualEnergia Forum.</p></li>
+<li><span class="year">2007–2009</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, journalist, art director and editorial designer.</p></li>
+<li><span class="year">2001–2007</span><p><a href="https://www.unict.it/">University of Catania</a>, Communication Sciences (110 cum laude), and Erasmus in Girona. Then <a href="https://www.unisi.it/">Siena</a>, master's degree in Communication Theory and Persuasive Language, with a thesis on <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> by Giuseppe Fava.</p></li>
+<li><span class="year">In parallel</span><p><a href="http://www.dasud.it/">daSud</a>: campaigns, the Caponnetto graphic novel, the documentary. The <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a> podcasts. Bylines as a journalist since 2002.</p></li>
+</ol>
+</details>
     </div>
   </section>
 
@@ -949,5 +996,13 @@ footer a{color:var(--muted)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var n=document.querySelector(".nav"),b=n&&n.querySelector(".mn");
+  if(!b)return;
+  b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);});
+  n.addEventListener("click",function(e){if(e.target.closest("li a")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+})();
+</script>
 </body>
 </html>

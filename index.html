@@ -324,6 +324,36 @@ footer a{color:var(--muted)}
   .photos{grid-template-columns:1fr}
   .photos .photo{max-width:460px}
 }
+
+/* --- Tendine: contenuti lunghi chiusi --- */
+details.more{margin-top:var(--gap)}
+details.more>summary{list-style:none;cursor:pointer;display:inline-block;font-family:var(--display);font-weight:700;font-size:1rem;font-stretch:95%;color:var(--ink);background:var(--panel);border:var(--bw) solid var(--ink);padding:.55rem 1.1rem;box-shadow:4px 4px 0 var(--accent)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.1em;font-weight:800}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--accent)}
+details.more>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details.more[open]>summary{margin-bottom:var(--gap)}
+details.more.inline{margin-top:1rem}
+details.more.inline[open]>summary{margin-bottom:.6rem}
+details.more.inline .vids{margin-top:0}
+details.more.tl{margin:.2rem 0 0 0}
+details.more.tl .timeline{border-left:0;margin-top:0}
+details.more.tl .timeline li:first-child::before{display:block}
+
+/* --- Indice su telefono --- */
+.nav .mn{display:none}
+@media (max-width:900px){
+  .nav .wrap{align-items:center}
+  .nav .mn{display:inline-block;margin-left:auto;cursor:pointer;font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--ink);background:var(--panel);border:var(--bw) solid var(--ink);padding:.3rem .8rem;box-shadow:3px 3px 0 var(--accent)}
+  .nav .mn::after{content:" \25BE"}
+  .nav.open .mn::after{content:" \25B4"}
+  .nav ul{display:none;margin:0}
+  .nav.open ul{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:var(--bw) solid var(--ink);padding:.3rem 1.2rem 1rem;max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav.open li a{display:block;font-size:1.1rem;padding:.75rem 0;border-bottom:0}
+  .nav.open li+li{border-top:1.5px dashed var(--ink)}
+  .nav.open li a.lang{display:inline-block;margin:.6rem 0 0;padding:.3rem .8rem}
+}
 </style>
 </head>
 <body>
@@ -437,6 +467,7 @@ footer a{color:var(--muted)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Luca Salici"><svg class="logo" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="word" aria-hidden="true"><use href="#logo-word"/></svg></a>
+    <button class="mn" type="button" aria-expanded="false" aria-label="Apri l'indice">Indice</button>
     <ul>
       <li><a href="#chi-sono">Chi sono</a></li>
       <li><a href="#guidare">Guidare</a></li>
@@ -635,7 +666,10 @@ footer a{color:var(--muted)}
           <p>Cinque parole legate alle migrazioni, usate ogni giorno e quasi mai capite: migrazione, asilo, accoglienza, umanità, dialogo. La campagna le ha restituite al loro significato, unendo <a href="https://www.treccani.it/leparolevalgono/">#leparolevalgono</a> di Treccani e #protecthumanity della Croce Rossa.</p>
           <p class="role"><b>Il mio ruolo:</b> ideazione e art direction. <a href="https://www.liberties.eu/en/stories/five-words-solidarity-campaign-italy/8698">La campagna raccontata da Liberties</a></p>
         </article>
-        <article class="panel card">
+      </div>
+      <details class="more"><summary>Altre quattro storie</summary>
+<div class="cards">
+<article class="panel card">
           <p class="note">2015-16, daSud, Terra! e terrelibere.org</p>
           <h3>#FilieraSporca</h3>
           <p>Il rapporto <a href="https://www.terrelibere.org/wp-content/uploads/2024/04/filierasporca_eng_01.pdf"><em>Gli invisibili dell'arancia</em></a> ha ricostruito la filiera degli agrumi di Sicilia e Calabria, dai campi agli scaffali, e ha chiesto conto alla grande distribuzione. Nel 2016 è arrivata <a href="https://www.greenme.it/ambiente/agricoltura/caporalato-responsabilita-aziende/">la legge sul caporalato</a>. Per Terra! ho lavorato anche a #ASTEnetevi, contro le aste a doppio ribasso.</p>
@@ -667,7 +701,8 @@ footer a{color:var(--muted)}
             <p class="role"><b>Il mio ruolo:</b> sceneggiatura. <a href="https://www.amazon.it/dp/B00CYDVZF0">Il libro</a>, <a href="http://www.nonefinitotutto.it/">il progetto</a>, <a href="https://www.youtube.com/watch?v=XSoZHw4GNj4">il booktrailer</a>, <a href="https://www.youtube.com/watch?v=WJioSjvjIRw">la presentazione in diretta</a>, <a href="https://www.roundrobineditrice.it/luca-salici/">la scheda autore su Round Robin</a></p>
           </div>
         </article>
-      </div>
+</div>
+</details>
     </div>
   </section>
 
@@ -702,13 +737,17 @@ footer a{color:var(--muted)}
           </div>
           <p style="margin-top:1rem">Qualche pezzo:</p>
           <ul class="vids">
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">Una pensione da giornalista per Riccardo Orioles</a> <span>Gli Stati Generali, 2017</span></li>
-            <li><a href="https://www.glistatigenerali.com/esteri/geopolitica/liberate-gabriele-del-grande-serve-il-suo-sguardo-per-raccontare-il-sultanato-t/">Liberate Gabriele Del Grande</a> <span>Gli Stati Generali, 2017</span></li>
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/lavoro/tu-sei-giornalista-e-ti-tirano-le-pietre-da-fanpage-ai-cronisti-sotto-scorta/">Tu sei giornalista e ti tirano le pietre</a> <span>Gli Stati Generali, 2018</span></li>
-            <li><a href="https://www.glistatigenerali.com/economia-e-lavoro/agroalimentare/i-mercati-rionali-di-roma-rischiano-scomparire/">I mercati rionali di Roma rischiano di scomparire</a> <span>Gli Stati Generali, 2018</span></li>
-            <li><a href="https://www.ilfattoquotidiano.it/2018/12/07/femminicidio-cio-che-avviene-dopo-non-e-facile-da-gestire-soprattutto-per-le-vittime-collaterali/4814686/">Femminicidio, le vittime collaterali</a> <span>Il Fatto Quotidiano, 2018</span></li>
-            <li><a href="https://www.ilfattoquotidiano.it/2019/04/15/greta-thunberg-arriva-a-roma-e-per-lei-e-pronto-un-palco-alimentato-a-pedali/5109855/">Greta Thunberg a Roma, su un palco a pedali</a> <span>Il Fatto Quotidiano, 2019</span></li>
-          </ul>
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/previdenza/una-pensione-da-giornalista-per-riccardo-orioles/">Una pensione da giornalista per Riccardo Orioles</a> <span>Gli Stati Generali, 2017</span></li>
+<li><a href="https://www.glistatigenerali.com/esteri/geopolitica/liberate-gabriele-del-grande-serve-il-suo-sguardo-per-raccontare-il-sultanato-t/">Liberate Gabriele Del Grande</a> <span>Gli Stati Generali, 2017</span></li>
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/lavoro/tu-sei-giornalista-e-ti-tirano-le-pietre-da-fanpage-ai-cronisti-sotto-scorta/">Tu sei giornalista e ti tirano le pietre</a> <span>Gli Stati Generali, 2018</span></li>
+</ul>
+<details class="more inline"><summary>Altri tre pezzi</summary>
+<ul class="vids">
+<li><a href="https://www.glistatigenerali.com/economia-e-lavoro/agroalimentare/i-mercati-rionali-di-roma-rischiano-scomparire/">I mercati rionali di Roma rischiano di scomparire</a> <span>Gli Stati Generali, 2018</span></li>
+<li><a href="https://www.ilfattoquotidiano.it/2018/12/07/femminicidio-cio-che-avviene-dopo-non-e-facile-da-gestire-soprattutto-per-le-vittime-collaterali/4814686/">Femminicidio, le vittime collaterali</a> <span>Il Fatto Quotidiano, 2018</span></li>
+<li><a href="https://www.ilfattoquotidiano.it/2019/04/15/greta-thunberg-arriva-a-roma-e-per-lei-e-pronto-un-palco-alimentato-a-pedali/5109855/">Greta Thunberg a Roma, su un palco a pedali</a> <span>Il Fatto Quotidiano, 2019</span></li>
+</ul>
+</details>
           <blockquote class="inq">
             <p>«Ho lavorato come giornalista in televisione, testate online e quotidiani fatti di carta!»</p>
             <cite>Dalla mia bio su <a href="https://www.ilfattoquotidiano.it/autori/lsalici/">Il Fatto Quotidiano</a></cite>
@@ -742,15 +781,19 @@ footer a{color:var(--muted)}
           <div class="duo"><div>
           <p>Qualche cosa che ho fatto davanti o dietro una telecamera.</p>
           <ul class="vids">
-            <li><a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Mandiamo in Pensione Orioles</a> <span>il video della campagna</span></li>
-            <li><a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">In tv con Riccardo Orioles</a> <span>una puntata insieme</span></li>
-            <li><a href="https://www.youtube.com/watch?v=IKea2xslBs4">Intervista a James Senese</a> <span>il sassofonista di Napoli</span></li>
-            <li><a href="https://www.youtube.com/watch?v=TAEOT6cax6E">Ai vertici antimafia</a> <span>un intervento</span></li>
-            <li><a href="https://www.youtube.com/watch?v=-jK7X73sXcg">elesicilia35</a> <span>l'evento che ho organizzato sulle elezioni siciliane 2012</span></li>
-            <li><a href="https://www.youtube.com/watch?v=9xeVS5Fhqvk">GoFundMe e gaming</a> <span>un intervento</span></li>
-            <li><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">La linea della palma</a> <span>il documentario integrale</span></li>
-            <li><a href="https://www.youtube.com/watch?v=WJioSjvjIRw">Il fumetto su Caponnetto</a> <span>la presentazione in diretta</span></li>
-          </ul>
+<li><a href="https://www.youtube.com/watch?v=qFFP6uG1wvE">Mandiamo in Pensione Orioles</a> <span>il video della campagna</span></li>
+<li><a href="https://www.youtube.com/watch?v=c3FgQ6Sy4UE">In tv con Riccardo Orioles</a> <span>una puntata insieme</span></li>
+<li><a href="https://www.youtube.com/watch?v=IKea2xslBs4">Intervista a James Senese</a> <span>il sassofonista di Napoli</span></li>
+<li><a href="https://www.youtube.com/watch?v=TAEOT6cax6E">Ai vertici antimafia</a> <span>un intervento</span></li>
+</ul>
+<details class="more inline"><summary>Altri quattro video</summary>
+<ul class="vids">
+<li><a href="https://www.youtube.com/watch?v=-jK7X73sXcg">elesicilia35</a> <span>l'evento che ho organizzato sulle elezioni siciliane 2012</span></li>
+<li><a href="https://www.youtube.com/watch?v=9xeVS5Fhqvk">GoFundMe e gaming</a> <span>un intervento</span></li>
+<li><a href="https://www.youtube.com/watch?v=G8aBb0FEzbA">La linea della palma</a> <span>il documentario integrale</span></li>
+<li><a href="https://www.youtube.com/watch?v=WJioSjvjIRw">Il fumetto su Caponnetto</a> <span>la presentazione in diretta</span></li>
+</ul>
+</details>
           </div>
           <figure class="photo"><img src="foto-tv-2017.jpg" alt="Schermo tv: Luca Salici, giornalista, ospite della rassegna stampa del 14 gennaio 2017" width="461" height="461" loading="lazy"><figcaption>In tv per la rassegna stampa, 14 gennaio 2017</figcaption></figure>
           </div>
@@ -874,19 +917,23 @@ footer a{color:var(--muted)}
       <h2>Percorso</h2>
       <p class="deck">Dall'ultima tappa alla prima.</p>
       <ol class="timeline">
-        <li><span class="year">Dal 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Entro come media campaigner; oggi Communications Director per dieci paesi europei e il Messico.</p></li>
-        <li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Università Niccolò Cusano</a>.</p></li>
-        <li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
-        <li><span class="year">2016-18</span><p>Consulente di comunicazione e digital strategy: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
-        <li><span class="year">2016-17</span><p><a href="https://www.cri.it/">Croce Rossa Italiana</a>, giornalista e content strategist.</p></li>
-        <li><span class="year">2015-17</span><p>TV2000, redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> e de <em>Il Programma del Secolo</em>.</p></li>
-        <li><span class="year">2013-15</span><p>Camera dei Deputati, portavoce dell'on. Celeste Costantino.</p></li>
-        <li><span class="year">2011-14</span><p>Nuovo Paese Sera, redattore, art director, social media e infografica.</p></li>
-        <li><span class="year">2010-12</span><p><a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a> (Legambiente): corso Laura Conti e Forum QualEnergia.</p></li>
-        <li><span class="year">2007-09</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, giornalista, art director e grafico editoriale.</p></li>
-        <li><span class="year">2001-07</span><p><a href="https://www.unict.it/">Università di Catania</a>, Scienze della comunicazione (110 e lode), ed Erasmus a Girona. Poi <a href="https://www.unisi.it/">Siena</a>, laurea magistrale in Teoria della comunicazione e tecniche dei linguaggi persuasivi, con una tesi su <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> di Giuseppe Fava.</p></li>
-        <li><span class="year">In parallelo</span><p><a href="http://www.dasud.it/">daSud</a>: campagne, il fumetto su Caponnetto, il documentario. I podcast di <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a>. Dal 2002 la firma da giornalista.</p></li>
-      </ol>
+<li><span class="year">Dal 2018</span><p><a href="https://www.gofundme.com/">GoFundMe</a>. Entro come media campaigner; oggi Communications Director per dieci paesi europei e il Messico.</p></li>
+<li><span class="year">2022</span><p>Master in Digital Marketing, <a href="https://www.unicusano.it/">Università Niccolò Cusano</a>.</p></li>
+<li><span class="year">2021</span><p><a href="https://www.gsb.stanford.edu/">Stanford Graduate School of Business</a>, Executive Education: <em>Disrupt Your Business</em>.</p></li>
+<li><span class="year">2016-18</span><p>Consulente di comunicazione e digital strategy: <a href="http://www.terraonlus.it/">Terra!</a>, <a href="https://www.ail.it/">AIL</a>, Latte Creative.</p></li>
+</ol>
+<details class="more tl"><summary>Le tappe precedenti</summary>
+<ol class="timeline">
+<li><span class="year">2016-17</span><p><a href="https://www.cri.it/">Croce Rossa Italiana</a>, giornalista e content strategist.</p></li>
+<li><span class="year">2015-17</span><p>TV2000, redattore di <a href="https://www.avvenire.it/agora/spettacoli/tv2000-con-beati-voi-sortino-allarga-lo-sguardo-cristiano_19830"><em>Beati voi</em></a> e de <em>Il Programma del Secolo</em>.</p></li>
+<li><span class="year">2013-15</span><p>Camera dei Deputati, portavoce dell'on. Celeste Costantino.</p></li>
+<li><span class="year">2011-14</span><p>Nuovo Paese Sera, redattore, art director, social media e infografica.</p></li>
+<li><span class="year">2010-12</span><p><a href="https://www.lanuovaecologia.it/">La Nuova Ecologia</a> (Legambiente): corso Laura Conti e Forum QualEnergia.</p></li>
+<li><span class="year">2007-09</span><p><a href="https://qds.it/">Il Quotidiano di Sicilia</a>, giornalista, art director e grafico editoriale.</p></li>
+<li><span class="year">2001-07</span><p><a href="https://www.unict.it/">Università di Catania</a>, Scienze della comunicazione (110 e lode), ed Erasmus a Girona. Poi <a href="https://www.unisi.it/">Siena</a>, laurea magistrale in Teoria della comunicazione e tecniche dei linguaggi persuasivi, con una tesi su <a href="http://isicilianidigiuseppefava.blogspot.com/"><em>I Siciliani</em></a> di Giuseppe Fava.</p></li>
+<li><span class="year">In parallelo</span><p><a href="http://www.dasud.it/">daSud</a>: campagne, il fumetto su Caponnetto, il documentario. I podcast di <a href="https://dasudmediacivico.substack.com/">daSud Mediacivico</a>. Dal 2002 la firma da giornalista.</p></li>
+</ol>
+</details>
     </div>
   </section>
 
@@ -949,5 +996,13 @@ footer a{color:var(--muted)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var n=document.querySelector(".nav"),b=n&&n.querySelector(".mn");
+  if(!b)return;
+  b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);});
+  n.addEventListener("click",function(e){if(e.target.closest("li a")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+})();
+</script>
 </body>
 </html>
