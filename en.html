@@ -239,6 +239,18 @@ a.chip:hover{background:var(--accent);color:var(--ink)}
 .projects .apps img{width:100%;height:100%;border-radius:12px}
 @media (max-width:600px){.projects .apps li{border-width:2px;border-radius:12px;box-shadow:2px 2px 0 var(--accent)}.projects .apps img{border-radius:9px}}
 
+/* --- Form di contatto --- */
+.form{display:grid;gap:.9rem;margin-top:.4rem}
+.form label{display:grid;gap:.3rem;font-family:var(--display);font-weight:600;font-size:.95rem;font-stretch:95%}
+.form input[type=text],.form input[type=email],.form textarea{
+  font:inherit;font-family:var(--text);font-weight:400;font-size:1rem;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:.6rem .7rem;width:100%}
+.form textarea{resize:vertical;min-height:9rem}
+.form input:focus-visible,.form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form .hp{display:none}
+.form .btn{cursor:pointer;justify-self:start;font-family:var(--display)}
+.form .fnote{margin:0;font-size:.9rem;color:var(--muted)}
+.form .ferr{margin:0;font-weight:600;color:#9A2B0B}
 /* --- Percorso --- */
 .timeline{list-style:none;margin:0;padding:0;border-left:var(--bw) solid var(--ink)}
 .timeline li{position:relative;padding:0 0 1.5rem 1.6rem}
@@ -877,10 +889,33 @@ footer a{color:var(--muted)}
       <div class="two">
         <div class="panel raised">
           <h3>Message me</h3>
-          <p>The easiest way is a message on LinkedIn. I reply in Italian, English and Spanish.</p>
-          <ul class="ways">
-            <li><a href="https://www.linkedin.com/in/lucasalici/"><svg class="ico sm"><use href="#i-link"/></svg>LinkedIn</a></li>
-          </ul>
+          <p>I reply in Italian, English and Spanish. Prefer LinkedIn? You can find me <a href="https://www.linkedin.com/in/lucasalici/">there</a>.</p>
+          <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="18983da3-ea47-4fa5-bfef-9db6661a7f82">
+            <input type="hidden" name="subject" value="Message from lucasalici.it">
+            <input type="hidden" name="from_name" value="lucasalici.it">
+            <input type="hidden" name="redirect" value="https://www.lucasalici.it/thanks.html">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+            <label>Name<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
+            <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+            <label>Message<textarea name="message" required minlength="20" maxlength="2000" rows="6"></textarea></label>
+            <div class="h-captcha" data-captcha="true"></div>
+            <p class="ferr" id="form-err" role="alert" hidden></p>
+            <button class="btn" type="submit">Send</button>
+            <p class="fnote">I use your name, email and message only to reply. The message goes through Web3Forms, which forwards it to my inbox.</p>
+          </form>
+          <script src="https://web3forms.com/client/script.js" async defer></script>
+          <script>
+            (function(){
+              var f=document.getElementById("contact-form");
+              if(!f)return;
+              f.addEventListener("submit",function(e){
+                var m=f.elements.message.value,err=document.getElementById("form-err");
+                if(/https?:|www\./i.test(m)){e.preventDefault();err.textContent="The message cannot contain links, to limit spam. Just write the name of the site.";err.hidden=false;f.elements.message.focus();}
+                else{err.hidden=true;}
+              });
+            })();
+          </script>
         </div>
         <div class="panel">
           <h3>Follow me</h3>
