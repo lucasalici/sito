@@ -26,3 +26,7 @@ Ogni progetto parte da idee mie. Poi le porto a più AI per lo sviluppo delle ap
 Le scelte editoriali e la direzione artistica restano mie. E anche il gusto nel realizzare qualcosa che, da solo, non sarei riuscito a fare.
 
 Le AI mi servono per provare, discutere e costruire.
+
+## Licenza
+
+Tutti i diritti riservati. Testi, grafica e logo non si possono copiare né riutilizzare senza permesso. Le foto restano dei rispettivi autori.
