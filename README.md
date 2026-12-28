@@ -18,7 +18,7 @@ Il mio sito personale, in italiano e in inglese. Una pagina sola con attività, 
 
 ## Com'è fatto
 
-Il sito è realizzato con HTML e CSS, senza database e senza JavaScript. La pubblicazione avviene tramite GitHub Pages; il file `CNAME` configura il dominio personalizzato e `.nojekyll` indica a GitHub Pages di servire direttamente i file.
+Il sito è realizzato con HTML e CSS, senza database. L’unico JavaScript è il contatore delle visite di [GoatCounter](https://www.goatcounter.com/), che non usa cookie. La pubblicazione avviene tramite GitHub Pages; il file `CNAME` configura il dominio personalizzato e `.nojekyll` indica a GitHub Pages di servire direttamente i file.
 
 ## La filosofia
 
