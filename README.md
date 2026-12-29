@@ -13,7 +13,7 @@ Il mio sito personale, in italiano e in inglese. Una pagina sola con attività, 
 - La versione italiana in `index.html`.
 - La versione inglese in `en.html`.
 - Una presentazione dei percorsi professionali e dei progetti.
-- La pagina dei progetti in `progetti/index.html`, con le anteprime e i link per giocare, leggere e ascoltare.
+- La pagina dei progetti e delle piccole idee da sviluppare in `progetti/index.html`, con le anteprime e i link per provarli.
 - Un dominio personalizzato configurato per GitHub Pages.
 
 ## Com'è fatto
